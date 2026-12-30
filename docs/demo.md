@@ -14,23 +14,23 @@ Choose a starting point below. The demo runs in your browser with fictional data
 
 ## 本机预览 · Local preview
 
-在项目目录运行 `npm run preview`，然后打开[本机体验版](http://127.0.0.1:18237/)。需要 Node.js 22+，无需安装依赖。
+在项目目录执行 `pnpm install --frozen-lockfile` 和 `pnpm preview`，然后打开[本机体验版](http://127.0.0.1:18237/)。推荐 Node.js 24 和 pnpm 11.25.0。
 
-Run `npm run preview` in the project directory with Node.js 22+, then open [the local demo](http://127.0.0.1:18237/).
+Run `pnpm install --frozen-lockfile` and `pnpm preview` with Node.js 24 and pnpm 11.25.0, then open [the local demo](http://127.0.0.1:18237/).
 
 ## 静态包
 
 ```sh
-npm run build:demo
+pnpm build:demo
 ```
 
-输出在 `dist/demo/`。构建只复制清单中的模块、美术及许可文件，并校验素材摘要。发现额外文件、缺少模块或美术摘要不一致时会失败。请先检查报错文件来源。不要直接双击 HTML，使用 HTTP 静态服务。默认端口占用时用 `npm run preview -- 18238`。
+输出在 `dist/v1/demo/`。Vite 从示例入口构建模块图并核对美术摘要。引入本地存储或管理模块会中止构建。不要直接双击 HTML，使用 HTTP 静态服务。默认端口占用时用 `node scripts/preview.mjs demo 18238`。
 
 [根路径](http://127.0.0.1:18237/) 和 [项目子路径](http://127.0.0.1:18237/GalaDraw/) 使用相同静态文件。路径应以斜杠结尾。检查 6 人合开、20 人两页、单人翻签、结果下载和刷新重置。加 `?render=2d` 复核低配模式。页面不提供管理员入口、导入或活动存储，使用本地虚构数据，不发起外部请求。
 
 ## GitHub Pages
 
-[发布工作流](../.github/workflows/ci.yml) 在 Node.js 22 和 24 上运行测试并构建静态包。合并到 main 后，两项检查均通过才发布 `dist/demo/`。拉取请求只运行检查。也可以从 main 手动触发工作流。
+[发布工作流](../.github/workflows/ci.yml) 在 Node.js 22 和 24 上运行测试并构建静态包。合并到 main 后，两项检查均通过才发布 `dist/v1/demo/`。拉取请求只运行检查。也可以从 main 手动触发工作流。
 
 自行托管时，在仓库 Settings → Pages 中选择 GitHub Actions 作为来源。保留相对路径、[来源说明](../THIRD_PARTY_NOTICES.md)和许可文件。更换站点时请同步更新两个 README 和本页的体验链接。
 

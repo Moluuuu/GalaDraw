@@ -1,3 +1,4 @@
+import {assetUrl} from './asset-url.js'
 import {galleryPage,disposePage} from './gallery.js'
 
 const song='"STSong","Songti SC","SimSun",serif'
@@ -13,7 +14,7 @@ async function decode(src){
 let backgrounds
 export async function artwork({texture,release,pixelScale},asset,event) {
   const [stage,gift]=await (backgrounds??=Promise.all(['theatre.png','gift.webp'].map(file=>
-    decode(new URL('../assets/'+file,import.meta.url)))))
+    decode(assetUrl(file)))))
   async function image(key){
     if(!key)return null
     const blob=await asset(key)
@@ -37,7 +38,7 @@ export async function artwork({texture,release,pixelScale},asset,event) {
     })
   }
   function type(str,size,weight=700){
-    return paint(1200,300,(c,w,h)=>{
+    return paint(1200,300,c=>{
       const g=c.createLinearGradient(0,150-size*.52,0,150+size*.54)
       for(const [f,col] of [[0,'#ffe6ae'],[.32,'#fff7d4'],[.76,'#ffcc73'],[1,'#f6b754']])g.addColorStop(f,col)
       c.textAlign='center'

@@ -1,7 +1,9 @@
-import {mountStage,fail} from './stage.js'
-import {showcase} from './sample.js'
-import {createEvent,results,transition} from './core.js'
-import {financial,poster,posterPages} from './export.js'
+import {mountStage,fail} from '../src/stage.js'
+import {showcase} from '../src/sample.js'
+import {createEvent,results,transition} from '../src/core.js'
+import {financial,poster,posterPages} from '../src/export.js'
+
+import {assetUrl} from '../src/asset-url.js'
 
 const $=s=>document.querySelector(s)
 const button=$('#advance'),summary=$('#summary'),list=$('#list')
@@ -13,7 +15,7 @@ const event=createEvent({...showcase,prizes})
 const files=new Map()
 function asset(key){
   if(!files.has(key)){
-    const url=new URL('../assets/'+key,import.meta.url)
+    const url=assetUrl(key)
     files.set(key,fetch(url).then(r=>{
       if(!r.ok)throw Error('示例素材读取失败，请刷新重试')
       return r.blob()

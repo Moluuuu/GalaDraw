@@ -19,7 +19,7 @@
 
 1. 照 [silk-gift.js](../src/silk-gift.js) 的接口实现异步工厂 `createScene(renderer, asset, event)`。用 `await asset(key)` 取活动的 Blob。固定的舞台纹理用基于 `import.meta.url` 的相对地址。通过 [stage.js](../src/stage.js) 顶部的导入切换场景，保持本地版和 Demo 的场景一致。
 2. 实现下表中的时钟与绘制方法。时间单位为秒。按 `view.cards` 的顺序绘制每个人自己的 `person` 与 `prize`。抽取、名单去重和记录提交集中在 [core.js](../src/core.js) 与 [storage.js](../src/storage.js)。
-3. 两个渲染器均要能绘制同一版式。切换至 2D 会重新创建场景。把新模块和素材加入 [静态构建清单](../scripts/build-demo.mjs)，更新 [来源记录](../THIRD_PARTY_NOTICES.md) 后执行 `npm run build:demo`。
+3. 两个渲染器均要能绘制同一版式。切换至 2D 会重新创建场景。用静态导入引入模块，在 [素材入口](../src/asset-url.js) 和 [摘要检查](../scripts/demo.ts) 注册新美术，更新 [来源记录](../THIRD_PARTY_NOTICES.md) 后执行 `pnpm build:demo`。
 
 | 接口 | 调用时机 |
 | --- | --- |

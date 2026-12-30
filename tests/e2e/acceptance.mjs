@@ -1,5 +1,5 @@
-// 可选现场验收。先启动本地服务，安装 @playwright/test 和 Chrome 后运行
-// node acceptance.mjs [端口] [chrome|msedge] [--software] [--crash]
+// 可选现场验收。先启动Vite 开发服务，安装项目依赖和 Chrome 后运行
+// pnpm test:browser [端口] [chrome|msedge] [--software] [--crash]
 // 只使用新建的临时浏览器资料目录。输出各项结果，断言失败时以非零状态退出。
 import {createRequire} from 'node:module'
 import {mkdtemp,rm} from 'node:fs/promises'
@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os'
 import {join,dirname} from 'node:path'
 import assert from 'node:assert/strict'
 const {chromium}=createRequire(import.meta.url)('@playwright/test')
-const [port='18236',channel='chrome',...flags]=process.argv.slice(2)
+const [port='18336',channel='chrome',...flags]=process.argv.slice(2)
 if(!/^\d+$/.test(port)||!['chrome','msedge'].includes(channel))throw Error('请使用本地端口及 chrome 或 msedge')
 const software=flags.includes('--software')
 const url='http://127.0.0.1:'+port+'/'

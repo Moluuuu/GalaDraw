@@ -1,6 +1,6 @@
-import test from 'node:test'
+import {test} from 'vitest'
 import assert from 'node:assert/strict'
-import {createEvent,eligible,nextBatch,screen,transition} from './src/core.js'
+import {createEvent,eligible,nextBatch,screen,transition} from '../../src/core.js'
 
 function config(){
   return {

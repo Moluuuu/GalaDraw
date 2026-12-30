@@ -7,6 +7,7 @@ export function matching(rows,query='',prize=''){
 function cell(value){
   const text=String(value??'')
   // 引号只负责 CSV 分列，公式前缀另行处理。
+  // eslint-disable-next-line no-control-regex -- 控制字符可能被电子表格忽略，仍需检测其后的公式前缀。
   return '"'+(/^[\s\u0000-\u001f]*[=+@\-＝＋＠－]/u.test(text)?"'":"")+text.replaceAll('"','""')+'"'
 }
 

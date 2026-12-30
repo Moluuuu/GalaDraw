@@ -18,10 +18,11 @@ The first draw awards six prizes. The second reveals 20 winners across two pages
 
 ## Run an event
 
-Download and extract the source. With Node.js 22+ and a modern browser, run the following command in the project folder. No package installation is required. The current interface is in Chinese.
+Download and extract the source. Use Node.js 24 LTS and pnpm 11.25.0 in the project folder. See the [1.0 roadmap](docs/ROADMAP.md). The current interface is in Chinese.
 
 ```sh
-npm start
+pnpm install --frozen-lockfile
+pnpm start
 ```
 
 Open the [local dashboard](http://127.0.0.1:18236/admin.html). Create an event, import an XLSX or CSV roster, add prizes and group them in the running order. Keep the template headers in Chinese and store IDs as text. You can supply your own prize images and audio.

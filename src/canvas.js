@@ -13,7 +13,7 @@ export function createCanvasRenderer(canvas){
     c.fillRect(0,0,1600,900)
   }
 
-  function sprite(tex,x,y,w,h,alpha=1,angle=0,mode=0,z=0){
+  function sprite(tex,x,y,w,h,alpha=1,angle=0,mode=0){
     if(alpha<.001)return
     c.save()
     c.globalAlpha=alpha

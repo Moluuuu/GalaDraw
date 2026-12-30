@@ -19,10 +19,11 @@
 
 ## 办自己的抽奖
 
-下载源码并解压，在项目目录中运行下面的命令。需要 **Node.js 22+** 和现代浏览器，无需安装依赖。
+下载源码并解压，在项目目录中运行下面的命令。开发分支使用 **Node.js 24 LTS** 和 **pnpm 11.25.0**。详见[开发指南](CONTRIBUTING.md)和[1.0 路线图](docs/ROADMAP.md)。
 
 ```sh
-npm start
+pnpm install --frozen-lockfile
+pnpm start
 ```
 
 打开 [本机管理后台](http://127.0.0.1:18236/admin.html)，新建活动，导入 XLSX 或 CSV，添加奖品，在开奖编排中选中多个奖品合并。先排练一遍，用「重置为新场次」保留配置，重新开始。

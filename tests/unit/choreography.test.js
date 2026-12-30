@@ -1,8 +1,8 @@
-import {seats} from './src/gallery.js'
-import test from 'node:test'
+import {seats} from '../../src/gallery.js'
+import {test} from 'vitest'
 import assert from 'node:assert/strict'
-import {flight,chosen,catchPoint,giftPose,silkPath,sash,hero,ticket} from './src/choreography.js'
-import {names} from './src/sample.js'
+import {flight,chosen,catchPoint,giftPose,silkPath,sash,hero,ticket} from '../../src/choreography.js'
+import {names} from '../../src/sample.js'
 
 test('从两条可读轨道喊停，保留当帧位置和弧度，翻到背面后抵达同一托签位置',()=>{
   const lanes=new Set()
