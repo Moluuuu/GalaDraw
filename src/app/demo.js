@@ -61,13 +61,28 @@ function download(blob,name){
   setTimeout(()=>URL.revokeObjectURL(a.href),15000)
 }
 $('#csv').onclick=()=>download(financial(rows),'GalaDraw-示例名单.csv')
-$('#png').onclick=async e=>{
-  const target=e.currentTarget
-  target.disabled=true
+// 打开名单时准备当前批次的海报，下载时保留浏览器的点击授权。
+const png=$('#png')
+let pendingPoster
+async function preparePoster(){
+  const task=poster(event,posterPages(rows)[0],asset,false)
+  pendingPoster=task
+  png.disabled=true
+  png.textContent='生成海报中…'
+  $('#error').textContent=''
   try{
-    download(await poster(event,posterPages(rows)[0],asset,false),'GalaDraw-示例海报.png')
-  }catch(error){$('#error').textContent=error.message}
-  finally{target.disabled=false}
+    const blob=await task
+    if(task!==pendingPoster)return
+    png.onclick=()=>download(blob,'GalaDraw-示例海报.png')
+    png.textContent='下载海报'
+  }catch(error){
+    if(task!==pendingPoster)return
+    $('#error').textContent=error.message
+    png.textContent='重新生成'
+    png.onclick=preparePoster
+  }finally{
+    if(task===pendingPoster)png.disabled=false
+  }
 }
 list.onclick=()=>{
   const body=$('#winners')
@@ -83,6 +98,7 @@ list.onclick=()=>{
   }
   $('#count').textContent=rows.length+' 份'
   summary.showModal()
+  preparePoster()
 }
 $('#close').onclick=()=>summary.close()
 $('#reset').onclick=()=>location.reload()

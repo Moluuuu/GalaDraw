@@ -168,6 +168,8 @@ async function demo(page, url) {
   })) {
     assert.equal(lines.filter((line) => line.includes(name)).length, count)
   }
+  await expect(page.locator('#png')).toBeEnabled({ timeout: 20000 })
+  await expect(page.locator('#error')).toBeEmpty()
   const png = await download(page, '#png')
   assert.equal(png.toString('ascii', 1, 4), 'PNG')
   await page.click('#close')
