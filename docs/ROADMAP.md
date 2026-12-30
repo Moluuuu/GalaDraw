@@ -92,4 +92,8 @@
 - [发布流程](RELEASING.md)列出版本、授权、CI、Pages、附件校验和回退步骤。[离线包](OFFLINE.md)通过 `pnpm pack:offline` 生成。Node 24 CI 增加打包检查，发布条件和权限未变。
 - Windows、Node 24 下 `pnpm check` 和两种构建通过，含 31 项单测与五张美术摘要校验。本机包保留 MIT、上游许可、素材声明及 Vue 运行模块与 Pinia 许可。核对新增截图、模板及归档清单，未将活动备份、真实名单、音频和开发依赖打进包。
 - 核对 SHA-256 后解压至独立空目录。阻断外部 HTTP 请求，用 Edge 在临时本机端口打开管理端和舞台，完成 6、20、1 人抽取与 16 + 4 翻页。CSV 包含 27 个不同编号，五种奖品数量正确，未观察到外部 HTTP 请求。
-- 版本仍为 0.1.0，1.0 归入 Unreleased。未运行远程 Actions、实机投影或线上验收。推送、合并、Pages 更新、打标签和发布 Release 均待另行授权。
+
+### 1.0.0 发布准备
+
+- `42a2c9b` 通过[开发分支检查](https://github.com/Moluuuu/GalaDraw/actions/runs/52703726517)与[主分支检查和部署](https://github.com/Moluuuu/GalaDraw/actions/runs/52704038439)。在线体验已用 Edge 验证合开、分页和单人揭晓。尚未连接实体投影仪验收。
+- 版本号、变更记录和双语离线入口统一为 1.0.0。[设计基线](PRODUCT.md)与[验收记录](ACCEPTANCE.md)归入文档目录。附件和对应校验值见 [GitHub Release](https://github.com/Moluuuu/GalaDraw/releases/tag/v1.0.0)。

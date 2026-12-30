@@ -17,18 +17,20 @@ GalaDraw 适合年会、晚会和线下活动。台上只看抽奖画面，工�
 
 中间还有一批 [20 人开奖](https://moluuuu.github.io/GalaDraw/?scene=pages)，先显示 16 人，按空格再看 4 人。三次喊停共送出 27 份礼物。右上角奖杯可以下载 CSV 和 PNG 海报。
 
-**在线 Demo 只使用虚构名单，刷新重来。** 下方后台截图来自 1.0 开发版，线上体验随主分支更新。使用自己的名单请在本机运行。
+**在线 Demo 只使用虚构名单，刷新重来。** 使用自己的名单请在本机运行。
 
 ## 在本机办活动
 
-下载并解压当前分支源码，准备 Node.js 24 和 pnpm 11.25.0，在项目目录运行以下命令。
+**现场使用**　从 [v1.0.0 发布页](https://github.com/Moluuuu/GalaDraw/releases/tag/v1.0.0) 下载 `GalaDraw-offline.tar.gz` 和配套的 `.sha256` 文件。准备 Node.js 24，按[离线说明](docs/OFFLINE.md)校验并解压，在解压目录运行 `node scripts/preview.mjs app`。
+
+**从源码运行**　准备 Node.js 24 和 pnpm 11.25.0，在源码目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm start
 ```
 
-打开 [管理后台](http://127.0.0.1:18236/admin.html)。首次可以直接用「星光年会」排练。已有离线包可按[离线启动说明](docs/OFFLINE.md)运行，跳过依赖安装。
+打开 [管理后台](http://127.0.0.1:18236/admin.html)。首次可以直接用「星光年会」排练。
 
 1. **准备名单**　在「活动概览」新建活动。下载 [Excel 模板](participants.xlsx)，替换两行示例后导入 XLSX 或 CSV。编号按文本保存，重名用编号区分。
 2. **编排奖品**　设置总量和每次抽取人数，拖动奖品图调整位置。按上台顺序排列票券，多种小奖可以合并为一次喊停。
@@ -52,7 +54,7 @@ pnpm start
 | 现场使用 | 开发与维护 |
 | --- | --- |
 | [现场手册](docs/guide.md) · [体验版与托管](docs/demo.md) · [数据安全](SECURITY.md) | [贡献指南](CONTRIBUTING.md) · [后台](docs/admin.md) · [舞台](docs/scenes.md) |
-| [离线启动](docs/OFFLINE.md) · [兼容性记录](ACCEPTANCE.md) | [1.0 路线图](docs/ROADMAP.md) · [变更记录](CHANGELOG.md) · [发布流程](docs/RELEASING.md) |
+| [离线启动](docs/OFFLINE.md) · [兼容性记录](docs/ACCEPTANCE.md) | [1.0 路线图](docs/ROADMAP.md) · [变更记录](CHANGELOG.md) · [发布流程](docs/RELEASING.md) |
 
 欢迎使用虚构数据[反馈问题或建议](https://github.com/Moluuuu/GalaDraw/issues/new/choose)。安全问题请[私下报告](SECURITY.md)。
 

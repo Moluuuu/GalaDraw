@@ -17,18 +17,20 @@ Open the [live demo](https://moluuuu.github.io/GalaDraw/). Press **Space** to st
 
 The [middle draw](https://moluuuu.github.io/GalaDraw/?scene=pages) shows 16 winners, then four more on the next page. Three stops award 27 gifts. Use the trophy button to download a CSV or PNG poster.
 
-**The public demo uses fictional participants and resets on refresh.** It follows the main branch. The dashboard screenshots below show the 1.0 development build. Run locally to use your own roster.
+**The public demo uses fictional participants and resets on refresh.** Run locally to use your own roster.
 
 ## Run your own event
 
-Extract the source for this branch. Use Node.js 24 and pnpm 11.25.0 in the project directory.
+**Offline bundle** — Download `GalaDraw-offline.tar.gz` and its `.sha256` file from the [v1.0.0 release](https://github.com/Moluuuu/GalaDraw/releases/tag/v1.0.0). With Node.js 24 installed, follow the [offline guide](docs/OFFLINE.md) to verify and extract the archive. Run `node scripts/preview.mjs app` in the extracted folder.
+
+**From source** — Use Node.js 24 and pnpm 11.25.0 in the project directory.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the built-in 星光年会 event or create your own. If you already have an [offline bundle](docs/OFFLINE.md), skip the installation.
+Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the built-in 星光年会 event or create your own.
 
 1. **Prepare the roster** — Create an event under 活动概览. Replace the two sample rows in the [template](participants.xlsx) and import XLSX or CSV. Keep the Chinese headers. Use text for 员工编号 (ID) and fill in 姓名 (name). IDs distinguish people with the same name.
 2. **Arrange prizes** — In 奖品管理, set quantities and batch sizes and drag the product image into place. In 开奖编排, reorder tickets or group prizes for a single stop.
@@ -52,7 +54,7 @@ Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the
 | Operators | Contributors |
 | --- | --- |
 | [Offline guide](docs/OFFLINE.md) · [Demo](docs/demo.md) · [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md#contributing) · [Changelog](CHANGELOG.md) · [Release process](docs/RELEASING.md) |
-| [Operator manual](docs/guide.md) · [Compatibility](ACCEPTANCE.md) (Chinese) | [Dashboard](docs/admin.md) · [Stage](docs/scenes.md) · [Roadmap](docs/ROADMAP.md) (Chinese) |
+| [Operator manual](docs/guide.md) · [Compatibility](docs/ACCEPTANCE.md) (Chinese) | [Dashboard](docs/admin.md) · [Stage](docs/scenes.md) · [Roadmap](docs/ROADMAP.md) (Chinese) |
 
 [Report a bug or suggest a feature](https://github.com/Moluuuu/GalaDraw/issues/new/choose) with fictional data. Report [security issues](SECURITY.md) privately.
 

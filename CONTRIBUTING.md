@@ -29,7 +29,7 @@ pnpm dev
 
 ## 模块边界
 
-后台的组件和样式入口见[后台开发指南](docs/admin.md)，界面改动请遵循[产品设计基线](PRODUCT.md)。
+后台的组件和样式入口见[后台开发指南](docs/admin.md)，界面改动请遵循[产品设计基线](docs/PRODUCT.md)。
 
 - [app](src/app/) 放置本地大屏、管理后台和静态 Demo 的入口及舞台调度。HTML 只指定入口，构建时由 [demoPage](scripts/demo.ts) 注入体验页外框和独立入口。
 - [services](src/services/) 包含本地存储、名单导入、备份、声音和同源控制通道。静态体验包禁止引入这些模块、Vue 后台和本地主入口。

@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-**1.0 开发中** · 以下为相对 `06ebeb3` 的本地开发变化。正式版本号和发布日期待确定。
+## [1.0.0](https://github.com/Moluuuu/GalaDraw/releases/tag/v1.0.0) — 2026-12-30
 
 ### 新增 / Added
 
