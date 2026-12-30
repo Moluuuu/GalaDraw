@@ -9,7 +9,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "types": [
-      "node"
+      "node",
+      "vite/client"
     ],
     "strict": true,
     "allowJs": true,
@@ -23,6 +24,7 @@
   },
   "include": [
     "src/**/*.ts",
+    "src/**/*.vue",
     "scripts/**/*.ts",
     "tests/**/*.ts",
     "vite.config.ts"

@@ -1,12 +1,12 @@
 # 参与开发
 
-先读[1.0 路线图](docs/ROADMAP.md)。使用 Node.js 24 LTS 和项目指定的 pnpm 11.25.0。首次运行 `pnpm install --frozen-lockfile`。所有第三方包只作为开发依赖。
+先读[1.0 路线图](docs/ROADMAP.md)。使用 Node.js 24 LTS 和项目指定的 pnpm 11.25.0。首次运行 `pnpm install --frozen-lockfile`。本地后台将 Vue 3 和 Pinia 打入应用包，现场无需联网加载框架。页面分工和视觉改动入口见[后台开发指南](docs/admin.md)。
 
 | 命令 | 用途 |
 | --- | --- |
 | `pnpm dev` | Vite 开发服务，127.0.0.1:18336，大屏在根路径，后台在 /admin.html |
 | `pnpm check` | 严格类型检查、ESLint、格式检查和 Vitest 单元测试 |
-| `pnpm format` | 格式化新增的 TypeScript 模块和工程配置。旧界面按模块迁移，避免整仓重排 |
+| `pnpm format` | 格式化 TypeScript、Vue 单文件组件、后台样式和工程配置 |
 | `pnpm build` / `pnpm start` | 输出 dist/v1/app，后者同时在 18236 启动本地版 |
 | `pnpm build:demo` / `pnpm preview` | 输出 dist/v1/demo，后者同时在 18237 预览含 /GalaDraw/ 子路径的体验版 |
 
@@ -14,7 +14,9 @@
 
 ## 可选浏览器验收
 
-先运行 `pnpm dev`，再在另一个终端运行下列命令。验收依赖开发服务器提供源码模块，生产构建由打包后的页面单独验证。需要本机 Chrome 或 Edge。
+后台验收先运行 `pnpm build`，再运行 `pnpm test:admin` 或 `pnpm test:admin msedge`。脚本自行启动临时本机服务，在全新浏览器上下文中验证活动编辑、名单导入、奖品编排、双屏控制、导出和恢复。默认使用 Chrome，按步骤输出结果，失败返回非零状态。
+
+舞台验收先运行 `pnpm dev`，再在另一个终端运行下列命令。验收依赖开发服务器提供源码模块，生产构建由打包后的页面单独验证。需要本机 Chrome 或 Edge。
 
 ```sh
 pnpm test:browser 18336 chrome

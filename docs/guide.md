@@ -69,3 +69,4 @@ pnpm start
 - [`src/core/`](../src/core/index.ts) 负责配置校验、人员池、抽取和翻页。用 Web Crypto 生成随机数，拒绝不能均分的尾部区间，抽中后从本批候选池移除。飞签仅用于动画。
 - `src/storage.js` 管理 IndexedDB 的 events 和 assets 两个对象仓库。commit 在同一个读写事务中核对版本并保存中奖 ID、奖品 ID、开奖时间和翻页位置。并行窗口过期时需刷新。
 - `src/main.js` 连接存储、独占锁和控制台。`src/stage.js` 负责按键、提交和画面恢复。`src/engine/` 管理时钟、画质与渲染降级。更换场景见[场景指南](scenes.md)。
+- `src/admin/` 管理活动编辑、双屏控制和导出，页面与样式入口见[后台开发指南](admin.md)。

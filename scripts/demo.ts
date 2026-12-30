@@ -44,7 +44,7 @@ export function demoPage(): Plugin {
     },
     generateBundle() {
       for (const id of this.getModuleIds()) {
-        if (/[/\\]src[/\\](admin|main|storage|backup|people|live)\.js$/.test(id)) {
+        if (/[/\\]src[/\\](admin[/\\]|(admin|main|storage|backup|people|live)\.js$)/.test(id)) {
           this.error('体验版包含本地管理模块 ' + id)
         }
       }

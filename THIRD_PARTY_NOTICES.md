@@ -4,7 +4,9 @@
 
 GalaDraw 的自有代码、文档、示例名单和模板采用 [MIT](LICENSE)。此前的礼盒舞台基于 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d) 进行过开发。为保留来源，仓库与静态体验包均附带 [上游 MIT 许可全文](UPSTREAM-LICENSE)，Copyright (c) 2021 geeknull。比对基准为 `b5b2cf643ecee41aaaab1b4841713683fec9e359`。
 
-Original GalaDraw code, documentation, sample data and templates are distributed under the MIT license. Earlier work used geeknull/lottery-3d. Retain both license files when redistributing. The app uses native browser APIs and Node.js built-ins. Playwright is optional for development and is not bundled.
+Original GalaDraw code, documentation, sample data and templates are distributed under the MIT license. Earlier work used geeknull/lottery-3d. Retain both license files when redistributing. The local dashboard bundles Vue and Pinia. Its build includes THIRD_PARTY_LICENSES.md with the runtime dependencies and license texts. Playwright is optional for development and is not bundled.
+
+本地版管理后台使用 Vue 和 Pinia。分发本地构建产物时，请一并保留 Vite 生成的 `THIRD_PARTY_LICENSES.md`。静态体验版仅包含大屏与示例。
 
 ## 美术与示例 / Artwork and samples
 
