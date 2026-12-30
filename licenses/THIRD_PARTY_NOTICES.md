@@ -2,7 +2,7 @@
 
 ## 代码 / Code
 
-GalaDraw 的自有代码、文档、示例名单和模板采用 [MIT](LICENSE)。此前的礼盒舞台基于 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d) 进行过开发。为保留来源，仓库与静态体验包均附带 [上游 MIT 许可全文](UPSTREAM-LICENSE)，Copyright (c) 2021 geeknull。比对基准为 `b5b2cf643ecee41aaaab1b4841713683fec9e359`。
+GalaDraw 的自有代码、文档、示例名单和模板采用 [MIT](../LICENSE)。此前的礼盒舞台基于 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d) 进行过开发。为保留来源，仓库与静态体验包均附带 [上游 MIT 许可全文](UPSTREAM-LICENSE)，Copyright (c) 2021 geeknull。比对基准为 `b5b2cf643ecee41aaaab1b4841713683fec9e359`。
 
 Original GalaDraw code, documentation, sample data and templates are distributed under the MIT license. Earlier work used geeknull/lottery-3d. Retain both license files when redistributing. The local dashboard bundles Vue and Pinia. Its build includes THIRD_PARTY_LICENSES.md with the runtime dependencies and license texts. Playwright is optional for development and is not bundled.
 
@@ -10,9 +10,9 @@ Original GalaDraw code, documentation, sample data and templates are distributed
 
 ## 美术与示例 / Artwork and samples
 
-以下五张美术素材由 GalaDraw 项目使用 OpenAI 图像生成工具制作。头像为虚构人物，示例相机不代表特定品牌。对项目有权许可的部分，五张图片和 `docs/media/` 中的截图、录屏均随项目采用 [MIT](LICENSE)，允许使用、修改、商用和再分发，保留相应版权及许可声明。
+以下五张美术素材由 GalaDraw 项目使用 OpenAI 图像生成工具制作。头像为虚构人物，示例相机不代表特定品牌。对项目有权许可的部分，五张图片和 `docs/media/` 中的截图、录屏均随项目采用 [MIT](../LICENSE)，允许使用、修改、商用和再分发，保留相应版权及许可声明。
 
-The five assets below were generated for GalaDraw with OpenAI image generation tools. The portrait is fictional. To the extent the project holds the relevant rights, these assets and the captures in `docs/media/` are distributed under the [MIT license](LICENSE). Retain the applicable copyright and permission notices.
+The five assets below were generated for GalaDraw with OpenAI image generation tools. The portrait is fictional. To the extent the project holds the relevant rights, these assets and the captures in `docs/media/` are distributed under the [MIT license](../LICENSE). Retain the applicable copyright and permission notices.
 
 | 路径 | 来源 | SHA-256 |
 | --- | --- | --- |

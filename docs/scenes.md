@@ -11,7 +11,7 @@
 - [舞台](../src/app/stage.js) 处理控制台和按键。先提交开奖或翻页，再把 [当前画面](../src/core/view.ts) 和该批抽取前的候选池交给场景。按 `view.cards` 的顺序展示每个人的 `person` 与 `prize`，保留同名人员和合并奖品的对应关系。
 - [画布管理](../src/engine/surface.ts) 按视口与[画质预算](../src/engine/quality.ts) 设置 16∶9 画布。必须实现 `canvas2d(canvas, context)`，可选 `webgl2(canvas, context)`。缺少 WebGL、初始化失败或运行中丢失上下文时，使用新画布创建 2D 场景。场景需要能直接绘制当前页。
 - [时间轴](../src/engine/timeline.ts) 驱动动画和音频提示。场景只绘制当前帧，使用传入的秒数，避免自建定时器。待机、滚动、喊停和谢幕分别触发 `idle`、`spin`、`stop` 和 `end`。
-- 工厂从 `context.event` 取得标题、标语和 Logo 引用，通过 `await context.asset(key)` 读取活动素材。静态美术用相对 `import.meta.url` 的 URL，放入 `assets/`，同步登记[来源和摘要](../THIRD_PARTY_NOTICES.md)。`pnpm build:demo` 检查目录与登记是否一致。
+- 工厂从 `context.event` 取得标题、标语和 Logo 引用，通过 `await context.asset(key)` 读取活动素材。静态美术用相对 `import.meta.url` 的 URL，放入 `assets/`，同步登记[来源和摘要](../licenses/THIRD_PARTY_NOTICES.md)。`pnpm build:demo` 检查目录与登记是否一致。
 - 场景可提供背景 `backdrop`、滚动提示 `spinTitle` 和后台 `preview(canvas)`。预览自定画布尺寸，`setImage` 内需同步复制图片，返回后宿主会关闭 ImageBitmap。滑块只调用 `paint({ scale, x, y })`。
 
 | 场景实例接口 | 调用时机 |

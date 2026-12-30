@@ -15,7 +15,7 @@ const software=flags.includes('--software')
 let server,vite,url
 async function openServer(){
   if(port!=='0')return 'http://127.0.0.1:'+port+'/'
-  vite=await createVite({server:{middlewareMode:true,hmr:false,watch:null},logLevel:'error'})
+  vite=await createVite({configFile:'config/vite.config.ts',server:{middlewareMode:true,hmr:false,watch:null},logLevel:'error'})
   server=createServer(vite.middlewares).listen(0,'127.0.0.1')
   await once(server,'listening')
   return 'http://127.0.0.1:'+server.address().port+'/'

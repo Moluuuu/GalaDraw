@@ -102,6 +102,8 @@ async function verify(page) {
   await submit()
   await expect(page.locator('.poster strong')).toHaveText('同心同行')
   await tab('people')
+  const template = await download(page, 'a[download][href="./participants.xlsx"]')
+  assert.deepEqual(template, await readFile('templates/participants.xlsx'))
   const csv = [
     '员工编号,姓名,部门',
     ...Array.from({ length: 17 }, (_, i) => 'A' + i + ',同名,门店' + i),

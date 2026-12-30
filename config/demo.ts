@@ -3,11 +3,11 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import type { Plugin } from 'vite'
 
-export function demoPage(): Plugin {
+export function demoPage(noticePath: string): Plugin {
   return {
     name: 'galadraw-demo',
     buildStart() {
-      const notice = readFileSync('THIRD_PARTY_NOTICES.md', 'utf8')
+      const notice = readFileSync(noticePath, 'utf8')
       const entries = new Map(
         Array.from(
           notice.matchAll(/^\| (assets\/[^|]+?) \|.*?`([a-f0-9]{64})`/gm),
@@ -29,12 +29,12 @@ export function demoPage(): Plugin {
       order: 'pre',
       handler(html) {
         const [before, stage, after] = html.split('<!-- stage -->')
-        const frame = readFileSync('demo/frame.html', 'utf8')
+        const frame = readFileSync('src/demo/frame.html', 'utf8')
         if (!stage || !after?.includes('./src/app/main.js') || !frame.includes('<!-- stage -->'))
           throw Error('舞台插槽或入口缺失')
         const head = before.replace(
           '</head>',
-          '<link rel="stylesheet" href="./demo/demo.css"></head>',
+          '<link rel="stylesheet" href="./src/demo/demo.css"></head>',
         )
         return (
           head +

@@ -97,3 +97,9 @@
 
 - `42a2c9b` 通过[开发分支检查](https://github.com/Moluuuu/GalaDraw/actions/runs/52703726517)与[主分支检查和部署](https://github.com/Moluuuu/GalaDraw/actions/runs/52704038439)。在线体验已用 Edge 验证合开、分页和单人揭晓。尚未连接实体投影仪验收。
 - 版本号、变更记录和双语离线入口统一为 1.0.0。[设计基线](PRODUCT.md)与[验收记录](ACCEPTANCE.md)归入文档目录。附件和对应校验值见 [GitHub Release](https://github.com/Moluuuu/GalaDraw/releases/tag/v1.0.0)。
+
+### 1.0.0 后续 · 工程目录整理
+
+- 在 `dev/1.0` 将工具配置和构建插件集中到 [config](../config/)，分离 [licenses](../licenses/) 与 [templates](../templates/)，体验版外框移入 [src/demo](../src/demo/)。按 Git 跟踪清单，根目录文件由 20 个减少到 14 个。直接调用开发工具的参数见[贡献指南](../CONTRIBUTING.md#仓库目录)。
+- 保留后台模板下载路径，新增模板下载内容与源表一致的[后台验收](../tests/e2e/admin.mjs)。在开发模式和构建后的后台均实测下载。仅打包指定模板，Demo 仍排除后台和名单模板。
+- 使用独立目录运行 `pnpm check`、`pnpm pack:offline`、Edge 后台与集成验收、Edge 软件渲染及 Chrome WebGL 2 舞台验收。31 项单测通过，断网恢复、旧版备份、分页和导出通过。对照本机 v1.0.0 基线，应用与 Demo 共 26 个文件以及离线包解压后的 19 个文件路径和内容均一致。未改动已发布的归档、标签或主分支。

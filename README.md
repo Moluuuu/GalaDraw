@@ -1,6 +1,6 @@
 <h1 align="center">GalaDraw · 年会抽奖系统</h1>
 <p align="center"><strong>一台笔记本，一个空格键，跟着主持人的节奏开奖。</strong></p>
-<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ 在线体验</strong></a> · <a href="docs/guide.md">现场手册</a> · <a href="participants.xlsx">名单模板</a> · <a href="CHANGELOG.md">变更记录</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ 在线体验</strong></a> · <a href="docs/guide.md">现场手册</a> · <a href="templates/participants.xlsx">名单模板</a> · <a href="CHANGELOG.md">变更记录</a> · <a href="README.en.md">English</a></p>
 
 [![流金之夜舞台实录，红绸飞签、多奖同开、翻页和单人翻签](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
 
@@ -32,7 +32,7 @@ pnpm start
 
 打开 [管理后台](http://127.0.0.1:18236/admin.html)。首次可以直接用「星光年会」排练。
 
-1. **准备名单**　在「活动概览」新建活动。下载 [Excel 模板](participants.xlsx)，替换两行示例后导入 XLSX 或 CSV。编号按文本保存，重名用编号区分。
+1. **准备名单**　在「活动概览」新建活动。下载 [Excel 模板](templates/participants.xlsx)，替换两行示例后导入 XLSX 或 CSV。编号按文本保存，重名用编号区分。
 2. **编排奖品**　设置总量和每次抽取人数，拖动奖品图调整位置。按上台顺序排列票券，多种小奖可以合并为一次喊停。
 3. **进入大屏**　单屏按 **F** 全屏，双屏把舞台窗口移到投影仪，后台留在笔记本。按 **R** 重播当前页。排练后用「重置为新场次」复制配置和名单，原记录保留。
 4. **发放奖品**　在「中奖名单」按实际奖品筛选，导出带编号的 CSV 或隐藏编号的分组海报。导出全场结果前先清除筛选。
@@ -60,4 +60,4 @@ pnpm start
 
 ## 许可与致谢
 
-代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和示例头像由 AI 生成。再分发请保留[上游许可](UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](THIRD_PARTY_NOTICES.md)。
+代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和示例头像由 AI 生成。再分发请保留[上游许可](licenses/UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](licenses/THIRD_PARTY_NOTICES.md)。

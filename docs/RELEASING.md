@@ -16,7 +16,7 @@
 - [ ] 确认目标版本、分支和变更范围，记录当前线上提交、上一可用版本、Pages 运行记录和旧包校验值。首发没有历史标签时记录准确提交号。
 - [ ] 在发布准备分支将 `package.json` 版本改为 `X.Y.Z`，把 [Unreleased](../CHANGELOG.md#unreleased) 的内容移入同版本日期标题并保留空的 Unreleased。同步中英文 README、截图、兼容性和升级说明。保持 `private: true`。
 - [ ] 查看 `git ls-files`、本次差异、名单模板与截图。排除活动文件、真实名单、个人照片、内部链接、密钥、无权分发的音乐及测试产物。忽略规则无法过滤已跟踪文件。
-- [ ] 对照[来源说明](../THIRD_PARTY_NOTICES.md)核对素材、MIT 与上游许可、运行依赖和锁文件。Demo 构建会校验素材 SHA-256。检查本地版生成的 `THIRD_PARTY_LICENSES.md` 是否覆盖所有打包依赖。
+- [ ] 对照[来源说明](../licenses/THIRD_PARTY_NOTICES.md)核对素材、MIT 与上游许可、运行依赖和锁文件。Demo 构建会校验素材 SHA-256。检查本地版生成的 `THIRD_PARTY_LICENSES.md` 是否覆盖所有打包依赖。
 
 ## 2. 构建和验收
 

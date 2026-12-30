@@ -1,6 +1,6 @@
 <h1 align="center">GalaDraw · Live prize draws</h1>
 <p align="center"><strong>One laptop. One space bar. The host sets the pace.</strong></p>
-<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ Try the demo</strong></a> · <a href="docs/OFFLINE.md">Offline guide</a> · <a href="participants.xlsx">Roster template</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.md">简体中文</a></p>
+<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ Try the demo</strong></a> · <a href="docs/OFFLINE.md">Offline guide</a> · <a href="templates/participants.xlsx">Roster template</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.md">简体中文</a></p>
 
 [![Stage recording with flying tickets, grouped prizes, paging and the grand prize](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
 
@@ -32,7 +32,7 @@ pnpm start
 
 Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the built-in 星光年会 event or create your own.
 
-1. **Prepare the roster** — Create an event under 活动概览. Replace the two sample rows in the [template](participants.xlsx) and import XLSX or CSV. Keep the Chinese headers. Use text for 员工编号 (ID) and fill in 姓名 (name). IDs distinguish people with the same name.
+1. **Prepare the roster** — Create an event under 活动概览. Replace the two sample rows in the [template](templates/participants.xlsx) and import XLSX or CSV. Keep the Chinese headers. Use text for 员工编号 (ID) and fill in 姓名 (name). IDs distinguish people with the same name.
 2. **Arrange prizes** — In 奖品管理, set quantities and batch sizes and drag the product image into place. In 开奖编排, reorder tickets or group prizes for a single stop.
 3. **Run the stage** — Choose 进入大屏. Use **F** for fullscreen or move the stage window to a projector. Press **R** to replay the current page. After rehearsal, 重置为新场次 copies the setup and participants into a new event and preserves the old results.
 4. **Export results** — In 中奖名单, export the filtered list as CSV with IDs or grouped PNG posters without IDs. Clear filters for the full list.
@@ -60,4 +60,4 @@ Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the
 
 ## License and credits
 
-Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and sample portraits are AI-generated. Retain the [upstream license](UPSTREAM-LICENSE) and review the [attribution notes](THIRD_PARTY_NOTICES.md) when redistributing.
+Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and sample portraits are AI-generated. Retain the [upstream license](licenses/UPSTREAM-LICENSE) and review the [attribution notes](licenses/THIRD_PARTY_NOTICES.md) when redistributing.

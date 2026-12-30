@@ -32,6 +32,6 @@ pnpm build:demo
 
 [发布工作流](../.github/workflows/ci.yml) 在 Node.js 22 和 24 上运行测试并构建静态包。合并到 main 后，两项检查均通过才发布 `dist/v1/demo/`。拉取请求只运行检查。也可以从 main 手动触发工作流。
 
-自行托管时，在仓库 Settings → Pages 中选择 GitHub Actions 作为来源。保留相对路径、[来源说明](../THIRD_PARTY_NOTICES.md)和许可文件。更换站点时请同步更新两个 README 和本页的体验链接。
+自行托管时，在仓库 Settings → Pages 中选择 GitHub Actions 作为来源。保留相对路径、[来源说明](../licenses/THIRD_PARTY_NOTICES.md)和许可文件。更换站点时请同步更新两个 README 和本页的体验链接。
 
 [中文首页](../README.md) · [English](../README.en.md)

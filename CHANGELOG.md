@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### 工程目录 / Repository layout
+
+- 构建和检查配置移至 [config](config/)，第三方许可和名单模板分别移至 [licenses](licenses/) 和 [templates](templates/)。pnpm 命令、后台下载地址和离线包结构保持不变。直接调用工具时请使用[配置参数](CONTRIBUTING.md#仓库目录)。
+
+  Build settings, third-party notices and the roster template have moved to `config/`, `licenses/` and `templates/`. Existing pnpm commands, download URLs in the app and offline bundle paths are unchanged.
+
 ## [1.0.0](https://github.com/Moluuuu/GalaDraw/releases/tag/v1.0.0) — 2026-12-30
 
 ### 新增 / Added

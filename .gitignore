@@ -10,7 +10,7 @@ test-results/
 *.gala
 *.csv
 *.xls*
-!/participants.xlsx
+!/templates/participants.xlsx
 *.sqlite*
 *.db
 *.pem
