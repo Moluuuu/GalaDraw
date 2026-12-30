@@ -8,11 +8,11 @@ GalaDraw runs raffles at company parties and live events. Keep the audience on t
 
 ## Try a complete show
 
-Open the [live demo](https://moluuuu.github.io/GalaDraw/) and start with the camera giveaway. Press **Space** or tap the stage to start, then do it again to stop. The golden ticket flips to reveal the winner’s illustrated portrait as the camera rises from the gift box. Advance when you’re ready.
+Open the [live demo](https://moluuuu.github.io/GalaDraw/) and start with the camera giveaway. Press **Space** or tap the stage to start, then do it again to stop. The golden ticket flips to reveal the winner’s avatar or first character of their name as the camera rises from the gift box. Advance when you’re ready.
 
 | [01 · Grand prize](https://moluuuu.github.io/GalaDraw/?scene=solo) | [02 · Grouped prizes](https://moluuuu.github.io/GalaDraw/?scene=merge) |
 | --- | --- |
-| [![A square illustrated portrait and a camera rising from the gift box](docs/media/solo.jpg)](docs/media/solo.jpg) | [![Six people each win a backpack, flask or speaker](docs/media/group.jpg)](docs/media/group.jpg) |
+| [![A koi avatar and a camera rising from the gift box](docs/media/solo.jpg)](docs/media/solo.jpg) | [![Six people each win a backpack, flask or speaker](docs/media/group.jpg)](docs/media/group.jpg) |
 | The first draw reveals one winner. Upload a photo to change the prize. | Award three types of prizes together. Each card and export shows the exact prize won. |
 
 [03 · The final draw](https://moluuuu.github.io/GalaDraw/?scene=pages) shows 16 winners, then four more on the next page. Three stops award 27 gifts. Use the trophy button to download a CSV or PNG poster.
@@ -62,4 +62,4 @@ Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the
 
 ## License and credits
 
-Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and the local sample portrait are AI-generated. The demo draws original animal avatars in the browser. Retain the [upstream license](licenses/UPSTREAM-LICENSE) and review the [attribution notes](licenses/THIRD_PARTY_NOTICES.md) when redistributing.
+Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and the sample portrait are AI-generated. The demo renders [original illustrations](src/demo/portraits.ts) in the browser. Retain the [upstream license](licenses/UPSTREAM-LICENSE) and review the [attribution notes](licenses/THIRD_PARTY_NOTICES.md) when redistributing.

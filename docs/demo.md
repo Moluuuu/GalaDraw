@@ -1,6 +1,6 @@
 # 体验流金之夜 · Play the demo
 
-点击下方链接进入在线体验。首次开始时请求全屏，浏览器拒绝时保留窗口舞台。30 位虚构参与者各有一张由[绘图代码](../src/demo/portraits.ts)生成的动物头像，开奖和导出海报使用同一张图。页面只使用虚构名单，刷新或切换起点会重开。
+点击下方链接进入在线体验。首次开始时请求全屏，浏览器拒绝时保留窗口舞台。30 位虚构参与者中，24 位使用[原创插画](../src/demo/portraits.ts)，1 位使用示例人像，5 位显示姓名首字。中奖卡和海报按同一份名单展示。刷新或切换起点会重开。
 
 Choose a starting point below. The demo runs in your browser with fictional data. Each visit starts fresh.
 

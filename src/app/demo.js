@@ -4,7 +4,7 @@ import {showcase} from '../shared/sample.js'
 import {createEvent,results,transition} from '../core/index.ts'
 import {financial,poster,posterPages} from '../shared/export.js'
 
-import {portrait} from '../demo/portraits.ts'
+import {portrait,portraitKey} from '../demo/portraits.ts'
 import {assetUrl} from '../shared/asset-url.js'
 
 const $=s=>document.querySelector(s)
@@ -18,11 +18,11 @@ const sections=[
 const requested=new URLSearchParams(location.search).get('scene')
 const start=Math.max(0,sections.findIndex(section=>section.name===requested))
 const prizes=sections.slice(start).flatMap(({ids})=>showcase.prizes.filter(p=>ids.includes(p.id)))
-const people=showcase.people.map((person,i)=>({...person,avatar:'demo-'+i}))
+const people=showcase.people.map(person=>({...person,avatar:person.avatar??portraitKey(person.id)}))
 const event=createEvent({...showcase,prizes,people})
 const files=new Map()
 async function loadAsset(key){
-  if(key.startsWith('demo-'))return portrait(Number(key.slice(5)))
+  if(key.startsWith('demo-'))return portrait(key.slice(5))
   const response=await fetch(assetUrl(key))
   if(!response.ok)throw Error('示例素材读取失败，请刷新重试')
   return response.blob()

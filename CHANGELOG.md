@@ -6,9 +6,9 @@
 
 ### 在线体验 / Live demo
 
-- 开场先揭晓微单相机，再抽 6 位和 20 位。首次开始时请求全屏，支持随时退出。为虚构名单加入 30 张动物插画头像，更新首页实录。离线示例保持原有顺序。
+- 开场先揭晓微单相机，再抽 6 位和 20 位。首次开始时请求全屏，支持随时退出。示例名单混用风景、人物、像素画和姓名首字，首页实录同步更新。离线示例保持原有顺序。
 
-  The public demo opens with the camera reveal, followed by six winners and a 20-person draw. It requests fullscreen on start and includes 30 illustrated avatars. Local events and sample order are unchanged.
+  The public demo opens with the camera reveal, followed by six winners and a 20-person draw. It requests fullscreen on start. The roster mixes landscapes, portraits, pixel art and name initials. Local events and sample order are unchanged.
 
 ### 工程目录 / Repository layout
 

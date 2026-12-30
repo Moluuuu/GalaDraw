@@ -8,11 +8,11 @@ GalaDraw 适合年会、晚会和线下活动。台上只看抽奖画面，工�
 
 ## 先看一场抽奖
 
-打开[在线 Demo](https://moluuuu.github.io/GalaDraw/)，第一份奖品就是微单相机。按 **空格** 或点击舞台开始，主持人喊停时再按一次。金签翻出中奖人的插画头像，相机从礼盒升起。结果会一直保留到下一次操作。
+打开[在线 Demo](https://moluuuu.github.io/GalaDraw/)，第一份奖品就是微单相机。按 **空格** 或点击舞台开始，主持人喊停时再按一次。金签翻出中奖人的头像或姓氏，相机从礼盒升起。结果会一直保留到下一次操作。
 
 | [01 · 单人大奖](https://moluuuu.github.io/GalaDraw/?scene=solo) | [02 · 多奖同开](https://moluuuu.github.io/GalaDraw/?scene=merge) |
 | --- | --- |
-| [![金签翻出方形插画头像，相机从礼盒升起](docs/media/solo.jpg)](docs/media/solo.jpg) | [![六位中奖人各自对应背包、保温杯或音箱](docs/media/group.jpg)](docs/media/group.jpg) |
+| [![金签翻出锦鲤头像，相机从礼盒升起](docs/media/solo.jpg)](docs/media/solo.jpg) | [![六位中奖人各自对应背包、保温杯或音箱](docs/media/group.jpg)](docs/media/group.jpg) |
 | 一人独享开场，换奖品只需上传图片。 | 三种奖品一起开，每人卡片和导出名单都标出具体奖品。 |
 
 最后是 [03 · 多人翻页](https://moluuuu.github.io/GalaDraw/?scene=pages)。一次抽出 20 人，先显示 16 人，按空格再看 4 人。三次喊停共送出 27 份礼物。右上角奖杯可以下载 CSV 和 PNG 海报。
@@ -62,4 +62,4 @@ pnpm start
 
 ## 许可与致谢
 
-代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和本机示例人像由 AI 生成，在线 Demo 的动物头像由项目代码绘制。再分发请保留[上游许可](licenses/UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](licenses/THIRD_PARTY_NOTICES.md)。
+代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和示例人像由 AI 生成，在线 Demo 的插画头像由[项目代码](src/demo/portraits.ts)绘制。再分发请保留[上游许可](licenses/UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](licenses/THIRD_PARTY_NOTICES.md)。
