@@ -1,0 +1,27 @@
+<div class="shell">
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26v6H3zM5 18v11h22V18M16 12v17M16 12C1 12 4 0 10 4q4 2 6 8Zm0 0C31 12 28 0 22 4q-4 2-6 8Z"/></svg><span>GalaDraw<small>美术素材由 AI 生成</small></span></div>
+  <div class="tools">
+    <button id="list" disabled><svg viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3q0 6 4 6M17 5h4q0 6-4 6M12 15v6M8 21h8"/></svg>中奖名单 <b id="total">0</b></button>
+    <button id="reset" title="重新体验" aria-label="重新体验"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+    <button id="expand" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+  </div>
+</header>
+<main>
+  <!-- stage -->
+</main>
+<footer>
+  <nav aria-label="从此场景重新体验">
+    <a href="./"><i>01</i>多奖同开</a>
+    <a href="?scene=pages"><i>02</i>多人翻页</a>
+    <a href="?scene=solo"><i>03</i>单人大奖</a>
+  </nav>
+  <div class="next"><small id="status"></small><button id="advance" disabled><span id="caption">准备舞台</span><kbd id="hotkey">空格</kbd></button></div>
+</footer>
+</div>
+<dialog id="summary">
+  <div class="heading"><h2>中奖名单 <small id="count"></small></h2><button id="close" aria-label="关闭">×</button></div>
+  <ol id="winners"></ol><p id="error" role="alert"></p>
+  <div class="exports"><button id="csv">下载 CSV</button><button id="png">下载海报</button></div>
+</dialog>
+<script type="module" src="./src/demo.js"></script>

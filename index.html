@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GalaDraw · 年会抽奖系统</title>
+<style>
+* { box-sizing:border-box }
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#0e0102; color:#ffe3ae }
+body { display:grid; place-items:center; font-family:"Microsoft YaHei",sans-serif }
+canvas { width:min(100vw,177.777778vh); height:min(56.25vw,100vh); display:block; cursor:pointer; touch-action:manipulation; outline:none }
+canvas.quiet { cursor:none }
+output { position:fixed; padding:18px; font-size:18px; letter-spacing:4px; pointer-events:none; text-align:center }
+#curtain { position:fixed; width:min(100vw,177.777778vh); aspect-ratio:16/9; pointer-events:none; text-align:center; container-type:inline-size; background:linear-gradient(#24050500,#21030555),url('./assets/theatre.png') center/cover }
+#curtain div { position:absolute; inset:15% 9% 16%; display:grid; justify-items:center; align-content:center; gap:2cqw; animation:arrive .65s ease-out }
+#curtain strong { font:600 7cqw/1.25 STSong,SimSun,serif; letter-spacing:.5cqw; color:#ffebbc; text-shadow:0 .6cqw 3cqw #751709; overflow-wrap:anywhere; max-width:100% }
+#curtain small { font:1.5cqw Georgia; letter-spacing:.55cqw }
+#curtain span { font-size:2cqw; letter-spacing:.3cqw; padding:1.2cqw 0; border-block:1px solid #e6aa6280 }
+#curtain em { font:500 1.55cqw "Microsoft YaHei",sans-serif; margin-top:2cqw; border:1px solid #ffe1aa; border-radius:5cqw; background:linear-gradient(#ffebc8,#e4ab62); padding:.8cqw 3cqw; color:#641819; letter-spacing:.18cqw }
+canvas[data-phase=idle] + #curtain { background:none }
+canvas[data-phase=idle] + #curtain div { inset:5% 6% 2%; align-content:start; gap:1cqw }
+canvas[data-phase=idle] + #curtain em { position:absolute; bottom:0; margin:0 }
+canvas[data-phase=idle] + #curtain span { font-size:1.65cqw; padding:.8cqw 0 }
+@keyframes arrive { from { opacity:0; transform:translateY(2cqw) } }
+</style>
+</head>
+<body>
+<canvas aria-label="飞签滚动，按空格或点击喊停" role="button" tabindex="0"></canvas>
+<section hidden id="curtain"><div><small>GALA DRAW</small><strong></strong><span></span><em>开始抽奖</em></div></section>
+<output>年会抽奖</output>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

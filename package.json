@@ -1,0 +1,17 @@
+{
+  "name": "galadraw",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "build:demo": "node scripts/build-demo.mjs",
+    "preview": "npm run build:demo && node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "description": "GalaDraw · 年会抽奖系统，支持离线运行、双屏控制、多奖同开和名单导出"
+}

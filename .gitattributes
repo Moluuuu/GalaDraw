@@ -1,0 +1,6 @@
+* text=auto eol=lf
+UPSTREAM-LICENSE -text
+*.xlsx binary
+*.webp binary
+*.png binary
+*.jpg binary

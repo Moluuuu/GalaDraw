@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活动管理 · GalaDraw</title>
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7">
+  <path d="M4 16h32v6H4zM7 22v13h26V22M20 16v19M20 16C3 17 5 2 13 6q4 2 7 10Zm0 0C37 17 35 2 27 6q-4 2-7 10Z"/></svg>GalaDraw</div>
+  <nav id="nav"></nav>
+  <div class="aside-foot"><i></i>本机存储</div>
+</aside>
+<div class="shell">
+  <header>
+    <button class="switch" data-do="history" id="switch">选择活动</button>
+    <div class="tools"><button data-do="new">＋ 新建活动</button><button class="primary" id="launch" data-do="launch">进入大屏 ↗</button></div>
+  </header>
+  <main id="content" aria-live="polite">正在读取活动…</main>
+</div>
+<dialog id="modal"><form id="editor"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" hidden>
+<script type="module" src="./src/admin.js"></script>
+</body>
+</html>
