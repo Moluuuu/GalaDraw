@@ -4,30 +4,39 @@ import {showcase} from '../shared/sample.js'
 import {createEvent,results,transition} from '../core/index.ts'
 import {financial,poster,posterPages} from '../shared/export.js'
 
+import {portrait} from '../demo/portraits.ts'
 import {assetUrl} from '../shared/asset-url.js'
 
 const $=s=>document.querySelector(s)
 const button=$('#advance'),summary=$('#summary'),list=$('#list')
-const sections=['merge','pages','solo']
+// 只为线上体验重排奖品，本机示例和历史场次仍沿用原有顺序。
+const sections=[
+  {name:'solo',ids:['camera']},
+  {name:'merge',ids:['bag','cup','speaker']},
+  {name:'pages',ids:['gift']}
+]
 const requested=new URLSearchParams(location.search).get('scene')
-const start=Math.max(0,sections.indexOf(requested))
-const prizes=showcase.prizes.slice(showcase.prizes.findIndex(p=>p.id===['bag','gift','camera'][start]))
-const event=createEvent({...showcase,prizes})
+const start=Math.max(0,sections.findIndex(section=>section.name===requested))
+const prizes=sections.slice(start).flatMap(({ids})=>showcase.prizes.filter(p=>ids.includes(p.id)))
+const people=showcase.people.map((person,i)=>({...person,avatar:'demo-'+i}))
+const event=createEvent({...showcase,prizes,people})
 const files=new Map()
+async function loadAsset(key){
+  if(key.startsWith('demo-'))return portrait(Number(key.slice(5)))
+  const response=await fetch(assetUrl(key))
+  if(!response.ok)throw Error('示例素材读取失败，请刷新重试')
+  return response.blob()
+}
 function asset(key){
-  if(!files.has(key)){
-    const url=assetUrl(key)
-    files.set(key,fetch(url).then(r=>{
-      if(!r.ok)throw Error('示例素材读取失败，请刷新重试')
-      return r.blob()
-    }))
-  }
+  if(!files.has(key))files.set(key,loadAsset(key))
   return files.get(key)
 }
 
 let command,rows=[],phase
 function update(value,saved,view){
+  if(phase==='idle' && value==='spin' && autoFullscreen && !document.fullscreenElement)toggleFullscreen()
   phase=value
+  document.body.dataset.phase=value
   const index=start+saved.history.length-(view.phase==='result'?1:0)
   document.querySelectorAll('nav a').forEach((el,i)=>{
     if(i===index)el.setAttribute('aria-current','step')
@@ -77,15 +86,27 @@ list.onclick=()=>{
 }
 $('#close').onclick=()=>summary.close()
 $('#reset').onclick=()=>location.reload()
-$('#expand').onclick=async()=>{
-  if(document.fullscreenElement)await document.exitFullscreen()
-  else await document.documentElement.requestFullscreen()
+// 首次启动由用户操作触发；退出全屏后，同一场内不再自动进入。
+let autoFullscreen=document.fullscreenEnabled
+async function toggleFullscreen(){
+  autoFullscreen=false
+  if(!document.fullscreenEnabled)return
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen({navigationUI:'hide'})
+  }catch(error){
+    console.warn('全屏不可用，继续使用窗口舞台',error)
+  }
 }
+$('#expand').onclick=toggleFullscreen
 if(!document.fullscreenEnabled)$('#expand').hidden=true
 button.onclick=()=>phase==='end'?location.assign('./'):command?.('next')
 window.addEventListener('keydown',e=>{
   if(summary.open||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return
-  if(e.code==='Space'&&phase==='end'){
+  if(e.code==='KeyF'){
+    e.preventDefault()
+    toggleFullscreen()
+  }else if(e.code==='Space'&&phase==='end'){
     e.preventDefault()
     location.assign('./')
   }else if(e.code==='Enter'&&e.target.closest('button,a'))e.stopImmediatePropagation()

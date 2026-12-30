@@ -2,20 +2,22 @@
 <p align="center"><strong>One laptop. One space bar. The host sets the pace.</strong></p>
 <p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ Try the demo</strong></a> · <a href="docs/OFFLINE.md">Offline guide</a> · <a href="templates/participants.xlsx">Roster template</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.md">简体中文</a></p>
 
-[![Stage recording with flying tickets, grouped prizes, paging and the grand prize](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
+[![Stage recording with the opening grand prize, grouped prizes and paging](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
 
 GalaDraw runs raffles at company parties and live events. Keep the audience on the big screen while the operator arranges prizes, controls the draw and exports results on a laptop. Once built, the app runs offline. **The interface is in Chinese.**
 
 ## Try a complete show
 
-Open the [live demo](https://moluuuu.github.io/GalaDraw/). Press **Space** to start the tickets spinning and again when the host calls stop. After the reveal, the result stays on screen until you advance. On a phone, tap the stage.
+Open the [live demo](https://moluuuu.github.io/GalaDraw/) and start with the camera giveaway. Press **Space** or tap the stage to start, then do it again to stop. The golden ticket flips to reveal the winner’s illustrated portrait as the camera rises from the gift box. Advance when you’re ready.
 
-| [Grouped prizes](https://moluuuu.github.io/GalaDraw/) | [Grand prize](https://moluuuu.github.io/GalaDraw/?scene=solo) |
+| [01 · Grand prize](https://moluuuu.github.io/GalaDraw/?scene=solo) | [02 · Grouped prizes](https://moluuuu.github.io/GalaDraw/?scene=merge) |
 | --- | --- |
-| [![Six people each win a backpack, flask or speaker](docs/media/group.jpg)](docs/media/group.jpg) | [![A square winner portrait and a camera rising from the gift box](docs/media/solo.jpg)](docs/media/solo.jpg) |
-| Award three types of prizes together. Each card and export shows the exact prize won. | Reveal one winner. Upload a different photo to change the prize. |
+| [![A square illustrated portrait and a camera rising from the gift box](docs/media/solo.jpg)](docs/media/solo.jpg) | [![Six people each win a backpack, flask or speaker](docs/media/group.jpg)](docs/media/group.jpg) |
+| The first draw reveals one winner. Upload a photo to change the prize. | Award three types of prizes together. Each card and export shows the exact prize won. |
 
-The [middle draw](https://moluuuu.github.io/GalaDraw/?scene=pages) shows 16 winners, then four more on the next page. Three stops award 27 gifts. Use the trophy button to download a CSV or PNG poster.
+[03 · The final draw](https://moluuuu.github.io/GalaDraw/?scene=pages) shows 16 winners, then four more on the next page. Three stops award 27 gifts. Use the trophy button to download a CSV or PNG poster.
+
+The stage fills the window and requests fullscreen when you start. Press **Esc** to exit or **F** to toggle fullscreen. The draw also works if your browser declines the request.
 
 **The public demo uses fictional participants and resets on refresh.** Run locally to use your own roster.
 
@@ -60,4 +62,4 @@ Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the
 
 ## License and credits
 
-Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and sample portraits are AI-generated. Retain the [upstream license](licenses/UPSTREAM-LICENSE) and review the [attribution notes](licenses/THIRD_PARTY_NOTICES.md) when redistributing.
+Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and the local sample portrait are AI-generated. The demo draws original animal avatars in the browser. Retain the [upstream license](licenses/UPSTREAM-LICENSE) and review the [attribution notes](licenses/THIRD_PARTY_NOTICES.md) when redistributing.

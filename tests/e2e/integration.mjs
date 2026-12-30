@@ -140,11 +140,15 @@ async function demo(page, url) {
   }
   await page.goto(url + '?event=legacy')
   await phase('idle')
-  for (const n of [6, 26, 27]) {
+  await expect(page.locator('nav a[aria-current]')).toContainText('单人大奖')
+  const bounds = await page.locator('canvas').boundingBox()
+  assert.ok(bounds.width >= 1364 && bounds.height >= 767, '舞台没有铺满 16:9 窗口')
+  for (const n of [1, 7, 27]) {
     await advance('spin')
     await advance('result')
     await expect(page.locator('#total')).toHaveText(String(n))
-    if (n === 26) {
+    if (n === 1) await expect(page.locator('canvas')).toHaveAttribute('aria-label', /微单相机/)
+    if (n === 27) {
       await expect(page.locator('#status')).toContainText('第 1 / 2 页')
       await page.click('#advance')
       await expect(page.locator('#status')).toContainText('第 2 / 2 页')
@@ -172,6 +176,16 @@ async function demo(page, url) {
   await phase('idle')
   await expect(page.locator('#total')).toHaveText('0')
   await page.setViewportSize({ width: 375, height: 810 })
+  await page.goto(url + '?scene=merge')
+  await phase('idle')
+  await expect(page.locator('#status')).toContainText('6 位')
+  await page.goto(url + '?scene=pages')
+  await phase('idle')
+  await expect(page.locator('#status')).toContainText('20 位')
+  // 浏览器拒绝全屏时，仍应能在窗口内完成抽奖。
+  await page.addInitScript(() => {
+    Element.prototype.requestFullscreen = async () => { throw new TypeError('拒绝全屏') }
+  })
   await page.goto(url + '?scene=solo&render=2d')
   await phase('idle')
   await expect(page.locator('canvas')).toHaveAttribute('data-renderer', '2d')
@@ -179,7 +193,7 @@ async function demo(page, url) {
   await advance('result')
   await expect(page.locator('#total')).toHaveText('1')
   assert.deepEqual(await page.evaluate(() => indexedDB.databases()), [])
-  console.log('Pages 子目录、6 + 20 + 1 人、翻页、CSV、PNG、窄屏 2D 和无存档通过')
+  console.log('Pages 子目录、1 + 6 + 20 人、翻页、CSV、PNG、窄屏 2D 和无存档通过')
 }
 
 async function performanceCheck(page, url) {

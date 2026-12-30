@@ -1,10 +1,20 @@
 body{background:#120b0b;color:#fff0cf;display:block;place-items:stretch}
-.shell{width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:64px minmax(0,1fr) 78px;grid-template-columns:minmax(0,1fr)}
+.shell{width:100%;height:100vh;height:100dvh;position:relative}
 header,footer,.brand,.tools,button,nav,nav a,.next,.heading,.exports{display:flex;align-items:center}
 header,footer,.heading{justify-content:space-between}
-header,footer{padding:0 clamp(18px,4vw,82px);background:linear-gradient(115deg,#211011,#160c0c);gap:12px}
-header{border-bottom:1px solid #edbc752e}
-footer{border-top:1px solid #edbc752e}
+header,footer{padding:0 clamp(18px,4vw,82px);gap:12px;position:absolute;z-index:1;inset-inline:0;height:clamp(54px,8vh,80px);transition:opacity .35s}
+header{top:0;background:linear-gradient(#130505bf,transparent)}
+footer{bottom:0;background:linear-gradient(transparent,#130505d9)}
+@media(orientation:landscape) and (hover:hover){
+  body:is([data-phase=spin],[data-phase=result]) .shell:has(canvas.quiet) :is(header,footer):not(:hover):not(:has(:focus-visible)){opacity:0}
+}
+@media(orientation:landscape){
+  body:is([data-phase=reveal],[data-phase=turn]) :is(header,footer){opacity:0;visibility:hidden}
+}
+header,footer{pointer-events:none}
+.brand,.tools,nav,.next{pointer-events:auto}
+.brand,.tools,nav,.next small{text-shadow:0 1px 5px #210707,0 0 12px #210707}
+#list,nav{backdrop-filter:blur(10px)}
 .brand{gap:10px;font:600 25px Georgia;color:#ffdfa5;letter-spacing:-.7px}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .brand small{display:block;font:11px/1.45 "Microsoft YaHei",sans-serif;letter-spacing:0;color:#c4a586}
@@ -15,13 +25,13 @@ button{height:40px;min-width:40px;border-radius:9px}
 button[hidden]{display:none}
 button:hover:not(:disabled),nav a:hover{background:#fff0c010;color:#ffebbc}
 button:disabled{cursor:default;opacity:.65}
-#list{padding:0 14px;background:#ffd49d0b;border:1px solid #d5a56740}
+#list{padding:0 14px;background:#22090a85;border:1px solid #d5a56740}
 #total{font:normal 16px Georgia;color:#f8bd6d}
-main{position:relative;display:grid;place-items:center;container-type:size;background:radial-gradient(ellipse,#471713,#110708 81%)}
+main{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:radial-gradient(ellipse,#471713,#110708 81%)}
 main canvas,main #curtain{position:absolute;width:min(100cqw,177.777778cqh);height:min(56.25cqw,100cqh)}
 main output{position:absolute}
 main #curtain em{display:none}
-nav{gap:clamp(14px,2vw,36px)}
+nav{gap:clamp(14px,2vw,36px);background:#21070580;border-radius:10px;padding:0 8px}
 nav a{color:#c2a890;min-height:40px;padding:0 5px;border-radius:6px}
 nav i{font:italic 18px Georgia;color:#b38252}
 nav a[aria-current]{color:#ffe2a7;font-weight:bold}
@@ -41,9 +51,9 @@ ol{list-style:none;padding:0;max-height:50vh;overflow:auto}
 li{display:flex;justify-content:space-between;padding:13px 6px;border-bottom:1px solid #ffffff14}
 li span{color:#ebbb86}
 .exports{justify-content:flex-end;gap:16px}
-@media(max-width:870px){.next small{display:none}nav{gap:8px}nav a{font-size:14px}}
+@media(max-width:870px){.next small{display:none}nav{gap:8px;padding:0 3px}nav a{font-size:14px}}
 @media(max-width:650px){
-.shell{grid-template-rows:52px minmax(0,1fr) 112px}
+header{height:52px}footer{height:112px}
 header,footer{padding-inline:12px}
 footer{flex-direction:column;justify-content:center;gap:4px}
 #advance{min-width:195px}
@@ -57,7 +67,7 @@ nav i{font-size:14px}
 }
 @media(max-width:370px){nav i{display:none}nav{gap:3px}.brand{font-size:17px}.brand svg{width:20px}}
 @media(max-height:540px) and (orientation:landscape){
-.shell{grid-template-rows:38px minmax(0,1fr) 44px}
+header{height:38px}footer{height:44px}nav a{min-height:32px}
 header,footer{padding:0 12px}
 button,#advance,#list{font-size:13px;height:31px}
 .brand{font-size:17px}.brand small{font-size:10px;line-height:1.1}
@@ -66,3 +76,5 @@ button,#advance,#list{font-size:13px;height:31px}
 kbd,.next small{display:none}
 footer{flex-direction:row;justify-content:space-between}
 }
+
+@media(prefers-reduced-motion:reduce){header,footer{transition:none}}

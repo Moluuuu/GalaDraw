@@ -1,14 +1,14 @@
 # 体验流金之夜 · Play the demo
 
-点击下方链接进入在线体验。舞台美术和头像由 AI 生成。页面只使用虚构名单，刷新或切换起点会重开。
+点击下方链接进入在线体验。首次开始时请求全屏，浏览器拒绝时保留窗口舞台。30 位虚构参与者各有一张由[绘图代码](../src/demo/portraits.ts)生成的动物头像，开奖和导出海报使用同一张图。页面只使用虚构名单，刷新或切换起点会重开。
 
 Choose a starting point below. The demo runs in your browser with fictional data. Each visit starts fresh.
 
-**[从头体验](https://moluuuu.github.io/GalaDraw/)**　·　[直接看翻页](https://moluuuu.github.io/GalaDraw/?scene=pages)　·　[直接看大奖](https://moluuuu.github.io/GalaDraw/?scene=solo)
+**[01 单人大奖](https://moluuuu.github.io/GalaDraw/)** · [02 多奖同开](https://moluuuu.github.io/GalaDraw/?scene=merge) · [03 多人翻页](https://moluuuu.github.io/GalaDraw/?scene=pages)
 
-[![多人揭晓实录](media/group.jpg)](https://moluuuu.github.io/GalaDraw/)
+[![单人大奖揭晓](media/solo.jpg)](https://moluuuu.github.io/GalaDraw/)
 
-1. 按空格或点舞台开始，第二次操作喊停。动画结束后再按一次，翻页或进入下一批。
+1. 按空格或点舞台开始，第二次操作喊停。按 F 切换全屏，按 Esc 退出。动画结束后再按一次，翻页或进入下一批。
 2. 右上角奖杯可查看已经抽出的奖品，下载 CSV 或 PNG。一次喊停即确定整批结果，翻页不再抽取。
 3. 右上角重来按钮回到当前起点。想使用自己的名单，请进入[本地版](guide.md)。
 
@@ -26,7 +26,7 @@ pnpm build:demo
 
 输出在 `dist/v1/demo/`。Vite 从示例入口构建模块图并核对美术摘要。引入本地存储或管理模块会中止构建。不要直接双击 HTML，使用 HTTP 静态服务。默认端口占用时用 `node scripts/preview.mjs demo 18238`。
 
-[根路径](http://127.0.0.1:18237/) 和 [项目子路径](http://127.0.0.1:18237/GalaDraw/) 使用相同静态文件。路径应以斜杠结尾。检查 6 人合开、20 人两页、单人翻签、结果下载和刷新重置。加 `?render=2d` 复核低配模式。页面不提供管理员入口、导入或活动存储，使用本地虚构数据，不发起外部请求。
+[根路径](http://127.0.0.1:18237/) 和 [项目子路径](http://127.0.0.1:18237/GalaDraw/) 使用相同静态文件。路径应以斜杠结尾。检查单人翻签、6 人合开、20 人两页、结果下载和刷新重置。加 `?render=2d` 复核低配模式。页面不提供管理员入口、导入或活动存储，使用本地虚构数据，不发起外部请求。
 
 ## GitHub Pages
 

@@ -2,20 +2,22 @@
 <p align="center"><strong>一台笔记本，一个空格键，跟着主持人的节奏开奖。</strong></p>
 <p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ 在线体验</strong></a> · <a href="docs/guide.md">现场手册</a> · <a href="templates/participants.xlsx">名单模板</a> · <a href="CHANGELOG.md">变更记录</a> · <a href="README.en.md">English</a></p>
 
-[![流金之夜舞台实录，红绸飞签、多奖同开、翻页和单人翻签](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
+[![流金之夜舞台实录，红绸飞签、单人大奖、多奖同开和多人翻页](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
 
 GalaDraw 适合年会、晚会和线下活动。台上只看抽奖画面，工作人员在本机编排奖品、控制进度、导出中奖名单。构建好后可以断开外网使用。
 
 ## 先看一场抽奖
 
-打开[在线 Demo](https://moluuuu.github.io/GalaDraw/)，按 **空格** 开始滚动，主持人喊停时再按一次。等揭晓动画结束，下一次按键才会翻页或进入下一批。手机可以直接点舞台。
+打开[在线 Demo](https://moluuuu.github.io/GalaDraw/)，第一份奖品就是微单相机。按 **空格** 或点击舞台开始，主持人喊停时再按一次。金签翻出中奖人的插画头像，相机从礼盒升起。结果会一直保留到下一次操作。
 
-| [多奖同开](https://moluuuu.github.io/GalaDraw/) | [单人大奖](https://moluuuu.github.io/GalaDraw/?scene=solo) |
+| [01 · 单人大奖](https://moluuuu.github.io/GalaDraw/?scene=solo) | [02 · 多奖同开](https://moluuuu.github.io/GalaDraw/?scene=merge) |
 | --- | --- |
-| [![六位中奖人各自对应背包、保温杯或音箱](docs/media/group.jpg)](docs/media/group.jpg) | [![金签翻出方形获奖照，相机从礼盒升起](docs/media/solo.jpg)](docs/media/solo.jpg) |
-| 三种奖品一起开，每人卡片和导出名单都标出具体奖品。 | 最后一份礼物单独揭晓，换奖品只需上传图片。 |
+| [![金签翻出方形插画头像，相机从礼盒升起](docs/media/solo.jpg)](docs/media/solo.jpg) | [![六位中奖人各自对应背包、保温杯或音箱](docs/media/group.jpg)](docs/media/group.jpg) |
+| 一人独享开场，换奖品只需上传图片。 | 三种奖品一起开，每人卡片和导出名单都标出具体奖品。 |
 
-中间还有一批 [20 人开奖](https://moluuuu.github.io/GalaDraw/?scene=pages)，先显示 16 人，按空格再看 4 人。三次喊停共送出 27 份礼物。右上角奖杯可以下载 CSV 和 PNG 海报。
+最后是 [03 · 多人翻页](https://moluuuu.github.io/GalaDraw/?scene=pages)。一次抽出 20 人，先显示 16 人，按空格再看 4 人。三次喊停共送出 27 份礼物。右上角奖杯可以下载 CSV 和 PNG 海报。
+
+舞台打开就会铺满窗口，首次开始时自动请求全屏。按 **Esc** 退出，按 **F** 再次切换。浏览器不允许全屏时可以直接在窗口内抽奖。
 
 **在线 Demo 只使用虚构名单，刷新重来。** 使用自己的名单请在本机运行。
 
@@ -60,4 +62,4 @@ pnpm start
 
 ## 许可与致谢
 
-代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和示例头像由 AI 生成。再分发请保留[上游许可](licenses/UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](licenses/THIRD_PARTY_NOTICES.md)。
+代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和本机示例人像由 AI 生成，在线 Demo 的动物头像由项目代码绘制。再分发请保留[上游许可](licenses/UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](licenses/THIRD_PARTY_NOTICES.md)。
