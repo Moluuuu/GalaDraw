@@ -1,6 +1,6 @@
 import {test} from 'vitest'
 import assert from 'node:assert/strict'
-import {quality,renderWidth,budget} from '../../src/quality.js'
+import {quality,renderWidth,budget} from '../../src/engine/quality.ts'
 
 test('画质限制内部像素数，不放大小尺寸投影，高清 WebGL 支持 4K',()=>{
   assert.equal(quality('unexpected'),'auto')

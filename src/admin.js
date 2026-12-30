@@ -1,4 +1,4 @@
-import {qualityKey,quality} from './quality.js'
+import {qualityKey,quality} from './engine/quality.ts'
 import {deskPort} from './live.js'
 import {cues,formats,inspectTrack,mixer,setMixer} from './audio.js'
 import {matching,financial,poster,posterPages} from './export.js'
@@ -7,9 +7,9 @@ import {openSample,showcase} from './sample.js'
 import {groups,checkReady,results,screen} from './core/index.ts'
 import {readPeople,combinePeople} from './people.js'
 import {backup,restore,collectFiles} from './backup.js'
-import {artwork} from './art.js'
-import {previewPrize} from './silk-gift.js'
-import {createCanvasRenderer} from './canvas.js'
+import {activeScene} from './scenes/index.ts'
+
+if(activeScene.backdrop)document.documentElement.style.setProperty('--stage-backdrop','url("'+activeScene.backdrop.href+'")')
 
 const $=selector=>document.querySelector(selector)
 const content=$('#content'),modal=$('#modal'),form=$('#editor')
@@ -281,14 +281,14 @@ async function avatars(files){
 function range(label,name,value,min,max){
   return field(label,name,value,'type="range" min="'+min+'" max="'+max+'"')
 }
-let previewArt
+
 function prizeForm(i){
   const p=event.prizes[i]||{quantity:1,batchSize:1}
   const html='<div class="prize-editor"><div>'+field('奖品名称','name',p.name,'required maxlength="48"')+
     '<div class="two">'+field('奖品数量','quantity',p.quantity,'required type="number" min="1"')+
     field('每次抽取人数','batchSize',p.batchSize,'required type="number" min="1"')+'</div>'+
     upload('奖品图片','image')+(p.image?'<label class="row"><input name="clear" type="checkbox">移除图片</label>':'')+
-    '</div><div><canvas class="preview" width="810" height="660"></canvas>'+
+    '</div><div><canvas class="preview"></canvas>'+
     range('图片大小','scale',p.scale??100,10,250)+'<div class="two">'+range('水平位置','x',p.x??0,-100,100)+range('垂直位置','y',p.y??0,-100,100)+'</div></div></div>'
   const placement=()=>({scale:+form.elements.scale.value,x:+form.elements.x.value,y:+form.elements.y.value})
   dialog(p.id?'编辑奖品':'添加奖品',html,'保存',async data=>{
@@ -302,25 +302,23 @@ function prizeForm(i){
     await save({prizes},files)
   },true)
   const canvas=form.querySelector('canvas')
-  const renderer=createCanvasRenderer(canvas)
-  const c=canvas.getContext('2d')
-  if(!previewArt)previewArt=artwork({texture:img=>img},null,{})
-  let art,picture,version=0
+  if(!activeScene.preview){canvas.hidden=true;return}
+  const ready=activeScene.preview(canvas)
+  let preview,version=0
   function paint(){
-    if(!art||!canvas.isConnected)return
-    c.setTransform(1,0,0,1,-790,-198)
-    previewPrize(renderer,art,picture,placement())
+    if(preview&&canvas.isConnected)preview.paint(placement())
   }
   async function update(){
     const seq=++version
     const file=form.elements.image.files[0]||(p.image&&!form.elements.clear?.checked?await store.asset(event.id,p.image):null)
-    art=await previewArt
+    preview=await ready
     const next=file?await createImageBitmap(file):null
-    if(version===seq&&canvas.isConnected){
-      picture=art.productTexture(next)
-      paint()
-    }
-    next?.close()
+    try{
+      if(version===seq&&canvas.isConnected){
+        preview.setImage(next)
+        paint()
+      }
+    }finally{next?.close()}
   }
   for(const input of form.querySelectorAll('[type=range]'))input.oninput=paint
   for(const input of form.querySelectorAll('[type=file],[type=checkbox]'))input.onchange=()=>update().catch(error)
@@ -426,7 +424,7 @@ function updateMixer(value){
 function bindMixer(){
   $('#volume').oninput=e=>setSound({volume:+e.target.value/100,muted:false})
 }
-const phaseTitles={idle:'待机',spin:'飞签滚动',reveal:'正在揭晓',turn:'正在翻页',result:'中奖定格',end:'已谢幕',error:'大屏异常'}
+const phaseTitles={idle:'待机',spin:activeScene.spinTitle||'抽奖中',reveal:'正在揭晓',turn:'正在翻页',result:'中奖定格',end:'已谢幕',error:'大屏异常'}
 function updateStage(){
   const state=live
   const launch=$('#launch')

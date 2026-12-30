@@ -11,7 +11,7 @@ body { display:grid; place-items:center; font-family:"Microsoft YaHei",sans-seri
 canvas { width:min(100vw,177.777778vh); height:min(56.25vw,100vh); display:block; cursor:pointer; touch-action:manipulation; outline:none }
 canvas.quiet { cursor:none }
 output { position:fixed; padding:18px; font-size:18px; letter-spacing:4px; pointer-events:none; text-align:center }
-#curtain { position:fixed; width:min(100vw,177.777778vh); aspect-ratio:16/9; pointer-events:none; text-align:center; container-type:inline-size; background:linear-gradient(#24050500,#21030555),url('./assets/theatre.png') center/cover }
+#curtain { position:fixed; width:min(100vw,177.777778vh); aspect-ratio:16/9; pointer-events:none; text-align:center; container-type:inline-size; background:linear-gradient(#24050500,#21030555),var(--stage-backdrop,none) center/cover }
 #curtain div { position:absolute; inset:15% 9% 16%; display:grid; justify-items:center; align-content:center; gap:2cqw; animation:arrive .65s ease-out }
 #curtain strong { font:600 7cqw/1.25 STSong,SimSun,serif; letter-spacing:.5cqw; color:#ffebbc; text-shadow:0 .6cqw 3cqw #751709; overflow-wrap:anywhere; max-width:100% }
 #curtain small { font:1.5cqw Georgia; letter-spacing:.55cqw }
@@ -26,7 +26,7 @@ canvas[data-phase=idle] + #curtain span { font-size:1.65cqw; padding:.8cqw 0 }
 </head>
 <body>
 <!-- stage -->
-<canvas aria-label="飞签滚动，按空格或点击喊停" role="button" tabindex="0"></canvas>
+<canvas aria-label="准备抽奖" role="button" tabindex="0"></canvas>
 <section hidden id="curtain"><div><small>GALA DRAW</small><strong></strong><span></span><em>开始抽奖</em></div></section>
 <output>年会抽奖</output>
 <!-- stage -->

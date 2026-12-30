@@ -1,8 +1,9 @@
+import {activeScene} from './scenes/index.ts'
 import {openStore} from './storage.js'
 import {openSample,showcase} from './sample.js'
 import {stagePort} from './live.js'
 import {player,setMixer} from './audio.js'
-import {quality} from './quality.js'
+import {quality} from './engine/quality.ts'
 import {mountStage,fail} from './stage.js'
 
 async function start(){
@@ -21,6 +22,7 @@ async function start(){
     })
   }
   await mountStage({
+    definition:activeScene,
     event,asset:key=>store.asset(event.id,key),
     commit:store.commit,stagePort,player,setMixer,quality
   })

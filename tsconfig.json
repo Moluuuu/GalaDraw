@@ -12,6 +12,7 @@
       "node"
     ],
     "strict": true,
+    "allowJs": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "allowImportingTsExtensions": true,

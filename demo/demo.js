@@ -1,3 +1,4 @@
+import {activeScene} from '../src/scenes/index.ts'
 import {mountStage,fail} from '../src/stage.js'
 import {showcase} from '../src/sample.js'
 import {createEvent,results,transition} from '../src/core/index.ts'
@@ -90,6 +91,6 @@ window.addEventListener('keydown',e=>{
   }else if(e.code==='Enter'&&e.target.closest('button,a'))e.stopImmediatePropagation()
 })
 // 本页只使用虚构活动，URL 中的 event 参数不参与加载。
-mountStage({event,asset,commit:transition,onChange:update}).then(handler=>{
+mountStage({definition:activeScene,event,asset,commit:transition,onChange:update}).then(handler=>{
   command=handler
 }).catch(fail)

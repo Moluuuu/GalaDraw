@@ -1,4 +1,4 @@
-export const cues={idle:'暖场',spin:'飞签滚动',stop:'喊停',win:'中奖揭晓',end:'谢幕'}
+export const cues={idle:'暖场',spin:'抽奖滚动',stop:'喊停',win:'中奖揭晓',end:'谢幕'}
 export const formats=['audio/mpeg','audio/wav','audio/x-wav','audio/mp4','audio/x-m4a','audio/ogg','audio/flac','audio/x-flac','audio/webm','audio/aac']
 
 export function mixer(id){

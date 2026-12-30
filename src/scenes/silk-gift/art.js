@@ -1,4 +1,4 @@
-import {assetUrl} from './asset-url.js'
+import {theatre,giftAtlas} from './assets.js'
 import {galleryPage,disposePage} from './gallery.js'
 
 const song='"STSong","Songti SC","SimSun",serif'
@@ -13,8 +13,7 @@ async function decode(src){
 // 后备渲染器复用已经解码的舞台资源，断网时切换无需重新请求。
 let backgrounds
 export async function artwork({texture,release,pixelScale},asset,event) {
-  const [stage,gift]=await (backgrounds??=Promise.all(['theatre.png','gift.webp'].map(file=>
-    decode(assetUrl(file)))))
+  const [stage,gift]=await (backgrounds??=Promise.all([theatre,giftAtlas].map(decode)))
   async function image(key){
     if(!key)return null
     const blob=await asset(key)

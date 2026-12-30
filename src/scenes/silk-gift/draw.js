@@ -1,14 +1,15 @@
-import {drawGallery,galleryDuration} from './gallery.js'
+import {drawGallery,galleryDuration,turnDuration} from './gallery.js'
 import {artwork} from './art.js'
 import {ease,mix,flight,chosen,hero,settledAt,ribbon,silkPath,sash,ticket,giftPose} from './choreography.js'
 
 export async function createScene(g,asset,event){
   const art=await artwork(g,asset,event)
   return {
+    winAt:2.15,turnDuration,
     get duration(){return art.gallery?galleryDuration:settledAt},
     prepare:art.prepare,finishTurn:art.finishTurn,
     welcome:clock=>welcome(g,art,clock),
-    render:(clock,stop,turn=null)=>scene(g,art,clock,stop,turn)
+    render:(clock,stop,turn)=>scene(g,art,clock,stop,turn)
   }
 }
 
@@ -209,8 +210,22 @@ function scene(g,art,clock,stop,turn){
 }
 
 // 后台只取舞台右侧，复用定格时的礼盒、遮挡关系和奖品坐标。
-export function previewPrize(renderer,art,product,placement){
+function previewPrize(renderer,art,product,placement){
   const pose=giftPose(0,settledAt)
   renderer.sprite(art.stage,800,450,1600,900)
   box(renderer,{...art,product,placement},pose,0,settledAt)
+}
+
+let previewArt
+export async function createPreview(canvas,renderer){
+  const c=canvas.getContext('2d')
+  const art=await (previewArt??=artwork({texture:img=>img},null,{}))
+  let picture=null
+  return {
+    setImage(image){picture=art.productTexture(image)},
+    paint(placement){
+      c.setTransform(1,0,0,1,-790,-198)
+      previewPrize(renderer,art,picture,placement)
+    },
+  }
 }
