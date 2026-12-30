@@ -63,3 +63,5 @@ Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the
 ## License and credits
 
 Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and the sample portrait are AI-generated. The demo renders [original illustrations](src/demo/portraits.ts) in the browser. Retain the [upstream license](licenses/UPSTREAM-LICENSE) and review the [attribution notes](licenses/THIRD_PARTY_NOTICES.md) when redistributing.
+
+**Community link** · [LINUX DO](https://linux.do/)

@@ -63,3 +63,5 @@ pnpm start
 ## 许可与致谢
 
 代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和示例人像由 AI 生成，在线 Demo 的插画头像由[项目代码](src/demo/portraits.ts)绘制。再分发请保留[上游许可](licenses/UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](licenses/THIRD_PARTY_NOTICES.md)。
+
+**社区友链** · [LINUX DO](https://linux.do/)
