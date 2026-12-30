@@ -3,7 +3,7 @@ import {createCanvasRenderer} from './canvas.js'
 import {createRenderer} from './gpu.js'
 import {createScene} from './silk-gift.js'
 import {turnDuration} from './gallery.js'
-import {checkReady,eligible,screen} from './core.js'
+import {checkReady,eligible,screen} from './core/index.ts'
 
 let canvas=document.querySelector('canvas')
 const label=document.querySelector('output')

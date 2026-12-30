@@ -1,4 +1,4 @@
-import {createEvent,createDraft,assetKeys,transition} from './core.js'
+import {createEvent,createDraft,assetKeys,transition} from './core/index.ts'
 
 export function openStore(){
   return new Promise((resolve,reject)=>{

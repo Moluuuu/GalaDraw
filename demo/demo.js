@@ -1,6 +1,6 @@
 import {mountStage,fail} from '../src/stage.js'
 import {showcase} from '../src/sample.js'
-import {createEvent,results,transition} from '../src/core.js'
+import {createEvent,results,transition} from '../src/core/index.ts'
 import {financial,poster,posterPages} from '../src/export.js'
 
 import {assetUrl} from '../src/asset-url.js'

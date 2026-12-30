@@ -1,6 +1,6 @@
 import {test} from 'vitest'
 import assert from 'node:assert/strict'
-import {createEvent,transition,results} from '../../src/core.js'
+import {createEvent,transition,results} from '../../src/core/index.ts'
 import {accepts} from '../../src/live.js'
 import {financial,matching,posterPages} from '../../src/export.js'
 import {backup,restore} from '../../src/backup.js'

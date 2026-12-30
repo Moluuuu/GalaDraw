@@ -35,7 +35,7 @@ async function launch(){
 async function volume(a){
   const loadResults=await a.evaluate(async()=>{
    const {openStore}=await import('./src/storage.js')
-   const {results,screen}=await import('./src/core.js')
+   const {results,screen}=await import('./src/core/index.ts')
    const {financial,posterPages}=await import('./src/export.js')
    const {readPeople}=await import('./src/people.js')
    const store=await openStore(),report=[]
