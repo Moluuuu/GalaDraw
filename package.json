@@ -17,7 +17,8 @@
     "test:browser": "node tests/e2e/acceptance.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "test:admin": "node tests/e2e/admin.mjs",
-    "test:integration": "node tests/e2e/integration.mjs"
+    "test:integration": "node tests/e2e/integration.mjs",
+    "pack:offline": "pnpm build && pnpm build:demo && node scripts/pack-offline.mjs"
   },
   "engines": {
     "node": "^22.13.0 || >=24.0.0"
@@ -44,5 +45,13 @@
   "dependencies": {
     "pinia": "^3.0.4",
     "vue": "^3.5.48"
+  },
+  "homepage": "https://moluuuu.github.io/GalaDraw/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Moluuuu/GalaDraw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Moluuuu/GalaDraw/issues"
   }
 }

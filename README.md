@@ -1,43 +1,61 @@
 <h1 align="center">GalaDraw · 年会抽奖系统</h1>
-<p align="center"><strong>用一个空格键，掌控一整场年会抽奖。</strong><br>红绸飞签 · 多奖同开 · 双屏控场 · 离线运行</p>
-<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ 体验抽奖</strong></a>　 ·　 <a href="docs/guide.md">现场手册</a>　 ·　 <a href="participants.xlsx">下载名单模板</a>　 ·　 <a href="README.en.md">English</a></p>
+<p align="center"><strong>一台笔记本，一个空格键，跟着主持人的节奏开奖。</strong></p>
+<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ 在线体验</strong></a> · <a href="docs/guide.md">现场手册</a> · <a href="participants.xlsx">名单模板</a> · <a href="CHANGELOG.md">变更记录</a> · <a href="README.en.md">English</a></p>
 
-[![流金之夜实录，飞签滚动、多奖合开、翻页和单人大奖](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
+[![流金之夜舞台实录，红绸飞签、多奖同开、翻页和单人翻签](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
 
-<p align="center"><sub>舞台美术和示例头像由 AI 生成，演示名单为虚构数据。</sub></p>
+GalaDraw 适合年会、晚会和线下活动。台上只看抽奖画面，工作人员在本机编排奖品、控制进度、导出中奖名单。构建好后可以断开外网使用。
 
-## 先试一把
+## 先看一场抽奖
 
-打开 [在线 Demo](https://moluuuu.github.io/GalaDraw/)，按一次 **空格** 让飞签转起来，等主持人喊停，再按一次。结果会一直留在屏幕上，等你翻页。手机上可以直接点舞台。
+打开[在线 Demo](https://moluuuu.github.io/GalaDraw/)，按 **空格** 开始滚动，主持人喊停时再按一次。等揭晓动画结束，下一次按键才会翻页或进入下一批。手机可以直接点舞台。
 
-| 多奖同开 · 6 人 | 单人大奖 · 1 人 |
+| [多奖同开](https://moluuuu.github.io/GalaDraw/) | [单人大奖](https://moluuuu.github.io/GalaDraw/?scene=solo) |
 | --- | --- |
-| [![多人同屏，每人对应实际奖品](docs/media/group.jpg)](docs/media/group.jpg) | [![金签展开成方形获奖照，奖品从礼盒升起](docs/media/solo.jpg)](docs/media/solo.jpg) |
-| 背包、保温杯和音箱一次揭晓。导出时每个人仍对应具体奖品。 | 一张金签落在红绸上，翻出中奖人。换奖品只需上传图片。 |
+| [![六位中奖人各自对应背包、保温杯或音箱](docs/media/group.jpg)](docs/media/group.jpg) | [![金签翻出方形获奖照，相机从礼盒升起](docs/media/solo.jpg)](docs/media/solo.jpg) |
+| 三种奖品一起开，每人卡片和导出名单都标出具体奖品。 | 最后一份礼物单独揭晓，换奖品只需上传图片。 |
 
-中间还有一次 **20 人** 的开奖。前 16 人同屏，按空格再看剩下 4 人。三次喊停共送出 27 份礼物，右上角可以下载 CSV 和海报。体验版使用虚构名单，刷新重来。
+中间还有一批 [20 人开奖](https://moluuuu.github.io/GalaDraw/?scene=pages)，先显示 16 人，按空格再看 4 人。三次喊停共送出 27 份礼物。右上角奖杯可以下载 CSV 和 PNG 海报。
 
-## 办自己的抽奖
+**在线 Demo 只使用虚构名单，刷新重来。** 下方后台截图来自 1.0 开发版，线上体验随主分支更新。使用自己的名单请在本机运行。
 
-下载源码并解压，在项目目录中运行下面的命令。开发分支使用 **Node.js 24 LTS** 和 **pnpm 11.25.0**。详见[开发指南](CONTRIBUTING.md)和[1.0 路线图](docs/ROADMAP.md)。
+## 在本机办活动
+
+下载并解压当前分支源码，准备 Node.js 24 和 pnpm 11.25.0，在项目目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm start
 ```
 
-打开 [本机管理后台](http://127.0.0.1:18236/admin.html)，新建活动，导入 XLSX 或 CSV，添加奖品，在开奖编排中选中多个奖品合并。先排练一遍，用「重置为新场次」保留配置，重新开始。
+打开 [管理后台](http://127.0.0.1:18236/admin.html)。首次可以直接用「星光年会」排练。已有离线包可按[离线启动说明](docs/OFFLINE.md)运行，跳过依赖安装。
 
-[![管理后台，活动预览、奖品编排和开奖次数](docs/media/desk.jpg)](docs/media/desk.jpg)
+1. **准备名单**　在「活动概览」新建活动。下载 [Excel 模板](participants.xlsx)，替换两行示例后导入 XLSX 或 CSV。编号按文本保存，重名用编号区分。
+2. **编排奖品**　设置总量和每次抽取人数，拖动奖品图调整位置。按上台顺序排列票券，多种小奖可以合并为一次喊停。
+3. **进入大屏**　单屏按 **F** 全屏，双屏把舞台窗口移到投影仪，后台留在笔记本。按 **R** 重播当前页。排练后用「重置为新场次」复制配置和名单，原记录保留。
+4. **发放奖品**　在「中奖名单」按实际奖品筛选，导出带编号的 CSV 或隐藏编号的分组海报。导出全场结果前先清除筛选。
 
-- **一台电脑就够**。可直接在大屏按键，也可把大屏移到扩展屏，笔记本留给工作人员查看名单、控制进度。
-- **喊停时才抽取**。默认同场只中一次，重名按编号区分。整批结果保存后才播放动画，刷新可恢复，按 R 可重播。
-- **现场可以断外网**。保留本机服务，使用同一个浏览器和地址。WebGL 2 不可用时切换到 Canvas 2D。音乐可自行添加，默认静音。
+| 奖品管理 · 拖动预览 | 开奖编排 · 拖动排序与合并 |
+| --- | --- |
+| [![奖品列表与礼盒实物预览](docs/media/prizes.jpg)](docs/media/prizes.jpg) | [![按开奖顺序排列的奖品票券](docs/media/plan.jpg)](docs/media/plan.jpg) |
 
-活动保存在浏览器中。换电脑、变更端口或清理网站数据前，请先导出 `.gala` 备份。备份包含个人资料和素材，请妥善保管。
+[![工作人员的现场控制台，左侧大屏预览，右侧当前奖项和进度](docs/media/desk.jpg)](docs/media/desk.jpg)
 
-## 深入了解
+## 现场须知
 
-[Demo 与本机预览](docs/demo.md) · [现场手册](docs/guide.md) · [舞台开发](docs/scenes.md) · [性能与兼容性记录](ACCEPTANCE.md) · [贡献指南](CONTRIBUTING.md) · [数据安全](SECURITY.md)
+- **结果何时确定？** 喊停时大屏用 Web Crypto 抽出整批，写入成功后才揭晓。默认同场每人限中一次。翻页、刷新恢复和重播沿用已保存的结果。
+- **网络或显卡出问题怎么办？** 保持本机服务运行，WebGL 2 不可用时自动切换 Canvas 2D。音乐默认静音，可自行添加。建议用现场设备完整彩排。
+- **换电脑如何继续？** 活动保存在当前浏览器配置和站点的 IndexedDB 中。换电脑、更换端口或清理网站数据前，先导出未加密的 `.gala` 备份并妥善保管。详见[恢复步骤](docs/guide.md#活动与恢复)。
 
-代码、文档及项目有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。[上游许可](UPSTREAM-LICENSE) 和 [美术来源与使用范围](THIRD_PARTY_NOTICES.md) 单独列明。
+## 项目文档
+
+| 现场使用 | 开发与维护 |
+| --- | --- |
+| [现场手册](docs/guide.md) · [体验版与托管](docs/demo.md) · [数据安全](SECURITY.md) | [贡献指南](CONTRIBUTING.md) · [后台](docs/admin.md) · [舞台](docs/scenes.md) |
+| [离线启动](docs/OFFLINE.md) · [兼容性记录](ACCEPTANCE.md) | [1.0 路线图](docs/ROADMAP.md) · [变更记录](CHANGELOG.md) · [发布流程](docs/RELEASING.md) |
+
+欢迎使用虚构数据[反馈问题或建议](https://github.com/Moluuuu/GalaDraw/issues/new/choose)。安全问题请[私下报告](SECURITY.md)。
+
+## 许可与致谢
+
+代码、文档及有权许可的配套美术采用 [MIT](LICENSE)。感谢 [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d)。舞台美术和示例头像由 AI 生成。再分发请保留[上游许可](UPSTREAM-LICENSE)并查阅[素材来源和第三方声明](THIRD_PARTY_NOTICES.md)。

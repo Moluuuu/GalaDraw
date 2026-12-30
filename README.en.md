@@ -1,38 +1,61 @@
-<h1 align="center">GalaDraw</h1>
-<p align="center"><strong>Run a live prize draw from one laptop.</strong><br>One-key control · Grouped prizes · Dual displays · Offline operation</p>
-<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ Try the demo</strong></a>　 ·　 <a href="participants.xlsx">Roster template</a>　 ·　 <a href="README.md">简体中文</a></p>
+<h1 align="center">GalaDraw · Live prize draws</h1>
+<p align="center"><strong>One laptop. One space bar. The host sets the pace.</strong></p>
+<p align="center"><a href="https://moluuuu.github.io/GalaDraw/"><strong>▶ Try the demo</strong></a> · <a href="docs/OFFLINE.md">Offline guide</a> · <a href="participants.xlsx">Roster template</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.md">简体中文</a></p>
 
-[![Live capture of spinning tickets, grouped prizes, paging and the grand prize](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
+[![Stage recording with flying tickets, grouped prizes, paging and the grand prize](docs/media/galadraw.webp)](https://moluuuu.github.io/GalaDraw/)
 
-<p align="center"><sub>Stage artwork and the sample portrait are AI-generated. All participants are fictional.</sub></p>
+GalaDraw runs raffles at company parties and live events. Keep the audience on the big screen while the operator arranges prizes, controls the draw and exports results on a laptop. Once built, the app runs offline. **The interface is in Chinese.**
 
-## Try it
+## Try a complete show
 
-Open the [online demo](https://moluuuu.github.io/GalaDraw/). Press **Space** to start, press again to draw, then advance at your own pace. On a phone, tap the stage. The demo uses fictional participants and resets on refresh.
+Open the [live demo](https://moluuuu.github.io/GalaDraw/). Press **Space** to start the tickets spinning and again when the host calls stop. After the reveal, the result stays on screen until you advance. On a phone, tap the stage.
 
-| Three prizes in one draw | A single grand prize |
+| [Grouped prizes](https://moluuuu.github.io/GalaDraw/) | [Grand prize](https://moluuuu.github.io/GalaDraw/?scene=solo) |
 | --- | --- |
-| [![Six winners with their individual prizes](docs/media/group.jpg)](docs/media/group.jpg) | [![A square winner card and a camera rising from the gift box](docs/media/solo.jpg)](docs/media/solo.jpg) |
+| [![Six people each win a backpack, flask or speaker](docs/media/group.jpg)](docs/media/group.jpg) | [![A square winner portrait and a camera rising from the gift box](docs/media/solo.jpg)](docs/media/solo.jpg) |
+| Award three types of prizes together. Each card and export shows the exact prize won. | Reveal one winner. Upload a different photo to change the prize. |
 
-The first draw awards six prizes. The second reveals 20 winners across two pages of 16 and 4. The last draw reveals one winner. Download a CSV or PNG poster from the trophy button.
+The [middle draw](https://moluuuu.github.io/GalaDraw/?scene=pages) shows 16 winners, then four more on the next page. Three stops award 27 gifts. Use the trophy button to download a CSV or PNG poster.
 
-## Run an event
+**The public demo uses fictional participants and resets on refresh.** It follows the main branch. The dashboard screenshots below show the 1.0 development build. Run locally to use your own roster.
 
-Download and extract the source. Use Node.js 24 LTS and pnpm 11.25.0 in the project folder. See the [1.0 roadmap](docs/ROADMAP.md). The current interface is in Chinese.
+## Run your own event
+
+Extract the source for this branch. Use Node.js 24 and pnpm 11.25.0 in the project directory.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open the [local dashboard](http://127.0.0.1:18236/admin.html). Create an event, import an XLSX or CSV roster, add prizes and group them in the running order. Keep the template headers in Chinese and store IDs as text. You can supply your own prize images and audio.
+Open the [local dashboard](http://127.0.0.1:18236/admin.html). Rehearse with the built-in 星光年会 event or create your own. If you already have an [offline bundle](docs/OFFLINE.md), skip the installation.
 
-[![Event dashboard and prize order](docs/media/desk.jpg)](docs/media/desk.jpg)
+1. **Prepare the roster** — Create an event under 活动概览. Replace the two sample rows in the [template](participants.xlsx) and import XLSX or CSV. Keep the Chinese headers. Use text for 员工编号 (ID) and fill in 姓名 (name). IDs distinguish people with the same name.
+2. **Arrange prizes** — In 奖品管理, set quantities and batch sizes and drag the product image into place. In 开奖编排, reorder tickets or group prizes for a single stop.
+3. **Run the stage** — Choose 进入大屏. Use **F** for fullscreen or move the stage window to a projector. Press **R** to replay the current page. After rehearsal, 重置为新场次 copies the setup and participants into a new event and preserves the old results.
+4. **Export results** — In 中奖名单, export the filtered list as CSV with IDs or grouped PNG posters without IDs. Clear filters for the full list.
 
-- Use a single display or move the stage to a projector and control it from the laptop. Press F for fullscreen and R to replay a result.
-- Winners are selected on stop with Web Crypto. By default each ID can win once. The stage saves the entire batch before revealing it. Replays keep the original result.
-- The app runs locally with WebGL 2 and a Canvas 2D fallback. Keep the local server running. Data stays in the same browser profile and origin. Export a private, unencrypted `.gala` backup before switching devices, changing ports or clearing site data.
+| Prize editor | Running order |
+| --- | --- |
+| [![Prize catalog and gift box preview](docs/media/prizes.jpg)](docs/media/prizes.jpg) | [![Reorder and group tickets](docs/media/plan.jpg)](docs/media/plan.jpg) |
 
-[Demo & local preview](docs/demo.md) · [Operator guide (中文)](docs/guide.md) · [Scene development (中文)](docs/scenes.md) · [Compatibility (中文)](ACCEPTANCE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[![Operator console with a live preview, current prize and progress](docs/media/desk.jpg)](docs/media/desk.jpg)
 
-Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project’s rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). See the [upstream license](UPSTREAM-LICENSE) and [artwork and attribution notes](THIRD_PARTY_NOTICES.md).
+## Before going on stage
+
+- **When are winners chosen?** On stop, the stage draws the entire batch using Web Crypto and saves it before the reveal. By default an ID can win once per event. Paging, reloading and replaying preserve the draw.
+- **Can I run offline?** Keep the local server running. The stage falls back to Canvas 2D if WebGL 2 is unavailable. Audio is optional and starts unconfigured. Rehearse on the actual equipment.
+- **How do I move an event?** IndexedDB storage belongs to the browser profile and origin. Export a private, unencrypted `.gala` backup before switching devices, changing ports or clearing site data.
+
+## Documentation
+
+| Operators | Contributors |
+| --- | --- |
+| [Offline guide](docs/OFFLINE.md) · [Demo](docs/demo.md) · [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md#contributing) · [Changelog](CHANGELOG.md) · [Release process](docs/RELEASING.md) |
+| [Operator manual](docs/guide.md) · [Compatibility](ACCEPTANCE.md) (Chinese) | [Dashboard](docs/admin.md) · [Stage](docs/scenes.md) · [Roadmap](docs/ROADMAP.md) (Chinese) |
+
+[Report a bug or suggest a feature](https://github.com/Moluuuu/GalaDraw/issues/new/choose) with fictional data. Report [security issues](SECURITY.md) privately.
+
+## License and credits
+
+Code, documentation and artwork are [MIT licensed](LICENSE) to the extent of the project's rights. Thanks to [geeknull/lottery-3d](https://github.com/geeknull/lottery-3d). Stage artwork and sample portraits are AI-generated. Retain the [upstream license](UPSTREAM-LICENSE) and review the [attribution notes](THIRD_PARTY_NOTICES.md) when redistributing.

@@ -20,6 +20,9 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm build:demo
+      - name: Check offline archive without publishing it
+        if: matrix.node == 24
+        run: node scripts/pack-offline.mjs
       - name: Verify local admin and Pages builds in Chrome
         if: matrix.node == 24
         timeout-minutes: 8
