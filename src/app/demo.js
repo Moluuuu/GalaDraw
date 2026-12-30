@@ -1,10 +1,10 @@
-import {activeScene} from '../src/scenes/index.ts'
-import {mountStage,fail} from '../src/stage.js'
-import {showcase} from '../src/sample.js'
-import {createEvent,results,transition} from '../src/core/index.ts'
-import {financial,poster,posterPages} from '../src/export.js'
+import {activeScene} from '../scenes/index.ts'
+import {mountStage,fail} from './stage.js'
+import {showcase} from '../shared/sample.js'
+import {createEvent,results,transition} from '../core/index.ts'
+import {financial,poster,posterPages} from '../shared/export.js'
 
-import {assetUrl} from '../src/asset-url.js'
+import {assetUrl} from '../shared/asset-url.js'
 
 const $=s=>document.querySelector(s)
 const button=$('#advance'),summary=$('#summary'),list=$('#list')

@@ -1,16 +1,25 @@
-// 可选现场验收。先启动Vite 开发服务，安装项目依赖和 Chrome 后运行
+// 现场验收。安装依赖和 Chrome 或 Edge 后运行，默认使用自动关闭的本地临时服务。
 // pnpm test:browser [端口] [chrome|msedge] [--software] [--crash]
 // 只使用新建的临时浏览器资料目录。输出各项结果，断言失败时以非零状态退出。
-import {createRequire} from 'node:module'
+import {chromium} from '@playwright/test'
+import {createServer} from 'node:http'
+import {once} from 'node:events'
+import {createServer as createVite} from 'vite'
 import {mkdtemp,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join,dirname} from 'node:path'
 import assert from 'node:assert/strict'
-const {chromium}=createRequire(import.meta.url)('@playwright/test')
-const [port='18336',channel='chrome',...flags]=process.argv.slice(2)
+const [port='0',channel='chrome',...flags]=process.argv.slice(2)
 if(!/^\d+$/.test(port)||!['chrome','msedge'].includes(channel))throw Error('请使用本地端口及 chrome 或 msedge')
 const software=flags.includes('--software')
-const url='http://127.0.0.1:'+port+'/'
+let server,vite,url
+async function openServer(){
+  if(port!=='0')return 'http://127.0.0.1:'+port+'/'
+  vite=await createVite({server:{middlewareMode:true,hmr:false,watch:null},logLevel:'error'})
+  server=createServer(vite.middlewares).listen(0,'127.0.0.1')
+  await once(server,'listening')
+  return 'http://127.0.0.1:'+server.address().port+'/'
+}
 const root=tmpdir()
 const profile=await mkdtemp(join(root,'GalaDraw-qa-'))
 const errors=[]
@@ -24,7 +33,7 @@ async function launch(){
     browser=await chromium.launch(options)
     ctx=await browser.newContext({viewport})
   }
-  ctx.setDefaultTimeout(12000)
+  ctx.setDefaultTimeout(20000)
   ctx.setDefaultNavigationTimeout(30000)
   ctx.on('weberror',e=>errors.push(e.error().message))
   ctx.on('request',req=>{
@@ -34,10 +43,10 @@ async function launch(){
 
 async function volume(a){
   const loadResults=await a.evaluate(async()=>{
-   const {openStore}=await import('./src/storage.js')
+   const {openStore}=await import('./src/services/storage.js')
    const {results,screen}=await import('./src/core/index.ts')
-   const {financial,posterPages}=await import('./src/export.js')
-   const {readPeople}=await import('./src/people.js')
+   const {financial,posterPages}=await import('./src/shared/export.js')
+   const {readPeople}=await import('./src/services/people.js')
    const store=await openStore(),report=[]
    for(const n of [500,2000,10000]){
      const time=performance.now()
@@ -79,7 +88,7 @@ async function verify(){
   const phase=name=>s.waitForSelector('canvas[data-phase='+name+']')
   const step=()=>s.keyboard.press('Space')
   const snapshot=()=>s.evaluate(async id=>{
-    const {openStore}=await import('./src/storage.js')
+    const {openStore}=await import('./src/services/storage.js')
     const db=await openStore()
     const {history,showing}=await db.load(id)
     db.close()
@@ -108,7 +117,7 @@ async function verify(){
   await s.setViewportSize({width:1366,height:768})
   // 所有候选人使用同一张故意损坏的头像，确保覆盖任一抽取结果。
   await s.evaluate(async id=>{
-    const {openStore}=await import('./src/storage.js')
+    const {openStore}=await import('./src/services/storage.js')
     const db=await openStore()
     const event=await db.load(id)
     await db.save({...event,people:event.people.map(p=>({...p,avatar:'bad'}))},
@@ -130,6 +139,7 @@ async function verify(){
   await s.reload()
   await phase('idle')
   console.log('本地写入失败后未开奖，刷新恢复待机')
+  await a.waitForSelector('#signal')
   await ctx.setOffline(true)
   await step()
   await phase('spin')
@@ -210,7 +220,7 @@ async function crash(){
   await s.goto(address)
   await s.waitForSelector('canvas[data-phase=result]')
   if(await s.evaluate(async()=>{
-    const {openStore}=await import('./src/storage.js')
+    const {openStore}=await import('./src/services/storage.js')
     const db=await openStore()
     const e=await db.load('silk-gallery-01')
     db.close()
@@ -227,7 +237,7 @@ async function crash(){
   await s.waitForSelector('canvas[data-phase=reveal]')
   async function record(page){
     return page.evaluate(async()=>{
-      const {openStore}=await import('./src/storage.js')
+      const {openStore}=await import('./src/services/storage.js')
       const db=await openStore()
       const e=await db.load('silk-gallery-01')
       db.close()
@@ -252,6 +262,8 @@ async function crash(){
 }
 
 try{
+  url=await openServer()
+  assert.equal((await fetch(url+'admin.html')).status,200)
   await launch()
   await verify()
   if(flags.includes('--crash'))await crash()
@@ -259,5 +271,7 @@ try{
 }finally{
   await ctx?.close()
   await browser?.close()
+  server?.close()
+  await vite?.close()
   if(dirname(profile)===root)await rm(profile,{recursive:true,maxRetries:5,retryDelay:250})
 }

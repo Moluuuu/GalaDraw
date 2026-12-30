@@ -24,6 +24,7 @@ function paint() {
   preview?.paint({ ...placement })
 }
 const expanded = ref(false)
+const adjusting = ref(false)
 function reset() {
   Object.assign(placement, { x: 0, y: 0, scale: 100 })
 }
@@ -49,6 +50,7 @@ function close() {
 function escape(e: KeyboardEvent) {
   if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (expanded.value) expanded.value = false
+  else if (adjusting.value) adjusting.value = false
   else close()
 }
 onMounted(() => window.addEventListener('keydown', escape))
@@ -139,35 +141,62 @@ function submit(e: Event) {
       </button>
     </div>
     <p v-if="warning" class="alert">{{ warning }}</p>
-    <label class="row scale">
-      图片大小
-      <input v-model.number="placement.scale" name="scale" type="range" min="10" max="250" />
-      <output>{{ placement.scale }}%</output>
-    </label>
-    <div class="image-tools row">
-      <input hidden ref="input" name="image" type="file" :accept="imageType" @change="pick" />
-      <button type="button" class="link" @click="input?.click()">
-        {{ p?.image ? '更换图片' : '上传图片' }}
-      </button>
-      ｜
-      <button type="button" class="link" @click="reset">重置位置</button>
-      <details>
-        <summary aria-label="图片选项" title="图片选项">•••</summary>
-        <div class="options">
-          <label class="field">
-            水平位置
-            <input v-model.number="placement.x" name="x" type="range" min="-100" max="100" />
-          </label>
-          <label class="field">
-            垂直位置
-            <input v-model.number="placement.y" name="y" type="range" min="-100" max="100" />
-          </label>
-          <label class="row">
-            <input v-model="clear" name="clear" type="checkbox" @change="clearImage" />
-            移除图片
-          </label>
-        </div>
-      </details>
+    <div class="picture-tools">
+      <label class="row scale">
+        图片大小
+        <input v-model.number="placement.scale" name="scale" type="range" min="10" max="250" />
+        <output>{{ placement.scale }}%</output>
+      </label>
+      <div class="image-tools row">
+        <input hidden ref="input" name="image" type="file" :accept="imageType" @change="pick" />
+        <button type="button" class="link" @click="input?.click()">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="9" cy="9" r="1.6" />
+            <path d="m3 19 5-5 3 3 5-6 5 6" />
+          </svg>
+          {{ p?.image ? '更换图片' : '上传图片' }}
+        </button>
+        <button type="button" class="link" @click="reset">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+          >
+            <path d="M4 10a8 8 0 1 1 0 5M4 4v6h6" />
+          </svg>
+          重置位置
+        </button>
+        <button
+          type="button"
+          class="link"
+          :aria-expanded="adjusting"
+          aria-controls="image-options"
+          @click="adjusting = !adjusting"
+        >
+          图片选项
+          <AppIcon name="down" />
+        </button>
+      </div>
+      <div v-show="adjusting" id="image-options" class="options">
+        <label v-for="axis in ['x', 'y'] as const" :key="axis" class="row">
+          {{ axis === 'x' ? '水平位置' : '垂直位置' }}
+          <input v-model.number="placement[axis]" :name="axis" type="range" min="-100" max="100" />
+          <output>{{ placement[axis] }}</output>
+        </label>
+        <label class="row">
+          <input v-model="clear" name="clear" type="checkbox" @change="clearImage" />
+          移除图片
+        </label>
+      </div>
     </div>
     <label class="field">
       <span>奖品名称</span>

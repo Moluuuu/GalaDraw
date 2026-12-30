@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
-import { readPeople, combinePeople } from '../../people.js'
+import { readPeople, combinePeople } from '../../services/people.js'
 import type { Person } from '../../core'
 import { useActivity, type Files } from '../activity'
 import { imageFile, imageType, setImage } from '../files'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { channel } from '../../live.js'
+import { channel } from '../../services/live.js'
 import { useActivity } from '../activity'
 import AppIcon from './AppIcon.vue'
 const admin = useActivity()

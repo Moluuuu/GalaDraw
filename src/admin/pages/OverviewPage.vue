@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed } from 'vue'
-import { backup, restore, collectFiles } from '../../backup.js'
+import { backup, restore, collectFiles } from '../../services/backup.js'
 import { useActivity, status } from '../activity'
 import { download } from '../files'
 import EditorDialog from '../components/EditorDialog.vue'

@@ -16,7 +16,8 @@
     "test": "vitest run tests/unit",
     "test:browser": "node tests/e2e/acceptance.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
-    "test:admin": "node tests/e2e/admin.mjs"
+    "test:admin": "node tests/e2e/admin.mjs",
+    "test:integration": "node tests/e2e/integration.mjs"
   },
   "engines": {
     "node": "^22.13.0 || >=24.0.0"

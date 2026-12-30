@@ -19,12 +19,17 @@ export default defineConfig(
     plugins: { '@typescript-eslint': tseslint.plugin },
   },
   {
-    files: ['src/engine/**/*.ts', 'src/stage.js', 'src/core/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: ['**/scenes/**', '**/scenes'] }] },
+    files: ['src/core/**/*.ts', 'src/engine/**/*.ts', 'src/shared/**/*.js', 'src/app/stage.js'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['**/scenes/**', '**/scenes', '**/services/**', '**/admin/**', '**/app/**'] },
+      ],
+    },
   },
   { rules: { 'no-irregular-whitespace': ['error', { skipTemplates: true }] } },
   { files: ['**/*.ts'], extends: [tseslint.configs.recommended] },
-  { files: ['src/**/*.js', 'demo/**/*.js'], languageOptions: { globals: globals.browser } },
+  { files: ['src/**/*.js'], languageOptions: { globals: globals.browser } },
   { files: ['**/*.mjs', 'tests/**/*.js'], languageOptions: { globals: globals.node } },
   { files: ['tests/e2e/**/*.mjs'], languageOptions: { globals: globals.browser } },
 )

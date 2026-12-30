@@ -1,9 +1,9 @@
 import {test} from 'vitest'
 import assert from 'node:assert/strict'
 import {createEvent,transition,results} from '../../src/core/index.ts'
-import {accepts} from '../../src/live.js'
-import {financial,matching,posterPages} from '../../src/export.js'
-import {backup,restore} from '../../src/backup.js'
+import {accepts} from '../../src/services/live.js'
+import {financial,matching,posterPages} from '../../src/shared/export.js'
+import {backup,restore} from '../../src/services/backup.js'
 
 test('窗口、画面或活动版本变化后过期控制指令失效',()=>{
   const command={session:'stage1',step:4,revision:8}

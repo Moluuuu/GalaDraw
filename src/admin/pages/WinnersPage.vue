@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, shallowRef } from 'vue'
-import { financial, matching, poster, posterPages } from '../../export.js'
+import { financial, matching, poster, posterPages } from '../../shared/export.js'
 import { useActivity } from '../activity'
 import { download } from '../files'
 import EditorDialog from '../components/EditorDialog.vue'

@@ -30,7 +30,8 @@ export function demoPage(): Plugin {
       handler(html) {
         const [before, stage, after] = html.split('<!-- stage -->')
         const frame = readFileSync('demo/frame.html', 'utf8')
-        if (!stage || !after || !frame.includes('<!-- stage -->')) throw Error('舞台插槽缺失')
+        if (!stage || !after?.includes('./src/app/main.js') || !frame.includes('<!-- stage -->'))
+          throw Error('舞台插槽或入口缺失')
         const head = before.replace(
           '</head>',
           '<link rel="stylesheet" href="./demo/demo.css"></head>',
@@ -38,13 +39,17 @@ export function demoPage(): Plugin {
         return (
           head +
           frame.replace('<!-- stage -->', stage) +
-          after.replace('./src/main.js', './demo/demo.js')
+          after.replace('./src/app/main.js', './src/app/demo.js')
         )
       },
     },
     generateBundle() {
       for (const id of this.getModuleIds()) {
-        if (/[/\\]src[/\\](admin[/\\]|(admin|main|storage|backup|people|live)\.js$)/.test(id)) {
+        const path = id.replaceAll('\\', '/')
+        if (
+          /\/src\/((admin|services)\/|app\/(admin|main)\.)/.test(path) ||
+          /\/node_modules\/(vue|@vue|pinia)\//.test(path)
+        ) {
           this.error('体验版包含本地管理模块 ' + id)
         }
       }

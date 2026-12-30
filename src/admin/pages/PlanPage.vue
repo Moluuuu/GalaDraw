@@ -17,6 +17,13 @@ const selected = ref<number[]>([])
 const merging = ref(false),
   renaming = ref(false)
 const editing = shallowRef<Prize>()
+watch(
+  editing,
+  (prize) => {
+    if (prize) document.querySelector('.plan-editor')?.scrollIntoView({ block: 'nearest' })
+  },
+  { flush: 'post' },
+)
 const drag = ref<{ kind: 'ticket' | 'member'; from: number; over: number }>()
 const editable = computed(() => !admin.locked && !admin.busy && !editing.value)
 function cancelMerge() {

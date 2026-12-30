@@ -1,5 +1,5 @@
-import { showcase } from '../sample.js'
-import { assetUrl } from '../asset-url.js'
+import { showcase } from '../shared/sample.js'
+import { assetUrl } from '../shared/asset-url.js'
 import type { Repository } from './activity'
 
 export const starlightId = 'starlight-01'

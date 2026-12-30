@@ -1,8 +1,8 @@
 import {test} from 'vitest'
 import assert from 'node:assert/strict'
 import {createDraft,createEvent,groups,results,screen,transition} from '../../src/core/index.ts'
-import {backup,restore} from '../../src/backup.js'
-import {readPeople,combinePeople} from '../../src/people.js'
+import {backup,restore} from '../../src/services/backup.js'
+import {readPeople,combinePeople} from '../../src/services/people.js'
 
 function activity(){
   return {

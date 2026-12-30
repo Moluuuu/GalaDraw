@@ -2,11 +2,11 @@ import { computed, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { type DrawEvent, type EventConfig, checkReady, groups, results, screen } from '../core'
 import type { Phase } from '../engine/scene'
-import { openStore } from '../storage.js'
+import { openStore } from '../services/storage.js'
 import { openStarlight, starlightId } from './starlight'
-import { sample, openSample, showcase } from '../sample.js'
-import { deskPort } from '../live.js'
-import { mixer, setMixer } from '../audio.js'
+import { sample, openSample, showcase } from '../shared/sample.js'
+import { deskPort } from '../services/live.js'
+import { mixer, setMixer } from '../services/audio.js'
 
 export const pages = {
   home: '活动概览',

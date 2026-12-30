@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onUnmounted, nextTick } from 'vue'
 import { cueKeys, type Tracks } from '../../core'
-import { cues, formats, inspectTrack } from '../../audio.js'
+import { cues, formats, inspectTrack } from '../../services/audio.js'
 import { message, type Files, useActivity } from '../activity'
 import EditorDialog from '../components/EditorDialog.vue'
 import MixerControl from '../components/MixerControl.vue'

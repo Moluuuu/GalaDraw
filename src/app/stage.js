@@ -1,7 +1,7 @@
-import { qualityKey } from './engine/quality.ts'
-import { createSurface } from './engine/surface.ts'
-import { Timeline } from './engine/timeline.ts'
-import { checkReady, eligible, screen } from './core/index.ts'
+import { qualityKey } from '../engine/quality.ts'
+import { createSurface } from '../engine/surface.ts'
+import { Timeline } from '../engine/timeline.ts'
+import { checkReady, eligible, screen } from '../core/index.ts'
 
 export function fail(error) {
   console.error(error)

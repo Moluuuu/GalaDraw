@@ -1,5 +1,5 @@
 import {formats} from './audio.js'
-import {assetKeys,createDraft,restoreHistory} from './core/index.ts'
+import {assetKeys,createDraft,restoreHistory} from '../core/index.ts'
 
 export async function collectFiles(store,event){
   const files=new Map()

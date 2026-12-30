@@ -23,7 +23,7 @@ export const showcase={
   ]
 }
 
-/** @param {import('./core/model').EventConfig} [config] */
+/** @param {import('../core/model').EventConfig} [config] */
 export async function openSample(store,config=sample){
   const saved=await store.load(config.id)
   if(saved)return saved

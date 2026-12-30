@@ -20,6 +20,12 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm build:demo
+      - name: Verify local admin and Pages builds in Chrome
+        if: matrix.node == 24
+        timeout-minutes: 8
+        run: |
+          pnpm test:admin chrome
+          pnpm test:integration chrome
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && matrix.node == 24
         with:

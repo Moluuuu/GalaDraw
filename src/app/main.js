@@ -1,9 +1,9 @@
-import {activeScene} from './scenes/index.ts'
-import {openStore} from './storage.js'
-import {openSample,showcase} from './sample.js'
-import {stagePort} from './live.js'
-import {player,setMixer} from './audio.js'
-import {quality} from './engine/quality.ts'
+import {activeScene} from '../scenes/index.ts'
+import {openStore} from '../services/storage.js'
+import {openSample,showcase} from '../shared/sample.js'
+import {stagePort} from '../services/live.js'
+import {player,setMixer} from '../services/audio.js'
+import {quality} from '../engine/quality.ts'
 import {mountStage,fail} from './stage.js'
 
 async function start(){
