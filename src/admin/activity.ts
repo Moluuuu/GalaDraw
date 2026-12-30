@@ -3,7 +3,8 @@ import { defineStore } from 'pinia'
 import { type DrawEvent, type EventConfig, checkReady, groups, results, screen } from '../core'
 import type { Phase } from '../engine/scene'
 import { openStore } from '../storage.js'
-import { openSample, showcase } from '../sample.js'
+import { openStarlight, starlightId } from './starlight'
+import { sample, openSample, showcase } from '../sample.js'
 import { deskPort } from '../live.js'
 import { mixer, setMixer } from '../audio.js'
 
@@ -19,6 +20,7 @@ export const pages = {
 export type Page = keyof typeof pages
 type Mix = ReturnType<typeof mixer>
 type Live = {
+  session: string
   phase: Phase | 'error'
   revision: number
   busy: boolean
@@ -27,7 +29,8 @@ type Live = {
 }
 export type Files = Map<string, Blob>
 export type Stored = EventConfig & Partial<Pick<DrawEvent, 'history' | 'showing' | 'revision'>>
-interface Repository {
+export interface Repository {
+  initialize(event: EventConfig, files: Files): Promise<DrawEvent>
   load(id: string): Promise<DrawEvent | undefined>
   list(): Promise<DrawEvent[]>
   save(event: Stored, files: Files, fresh?: boolean): Promise<DrawEvent>
@@ -54,6 +57,10 @@ export const useActivity = defineStore('activity', () => {
   const live = shallowRef<Live | null>(null)
   const volume = shallowRef<Mix>(undefined!)
   const tab = ref<Page>('home')
+  const dirty = ref(false)
+  function canLeave() {
+    return !dirty.value || window.confirm('放弃未保存的奖品修改？')
+  }
   const busy = ref(false),
     toast = ref(''),
     showDept = ref(false)
@@ -98,13 +105,16 @@ export const useActivity = defineStore('activity', () => {
     const id =
       new URLSearchParams(location.search).get('event') ||
       localStorage.getItem('GalaDraw.selection')
+    const saved = await db.load(id || sample.id)
     select(
-      (id && (await db.load(id))) ||
-        (await openSample(db, id === showcase.id ? showcase : undefined)),
+      saved ??
+        (!id || id === starlightId
+          ? await openStarlight(db)
+          : await openSample(db, id === showcase.id ? showcase : undefined)),
     )
   }
   async function refresh() {
-    const editing = () => busy.value || document.querySelector('dialog[open]')
+    const editing = () => dirty.value || busy.value || document.querySelector('dialog[open]')
     if (editing()) return
     const old = event.value
     try {
@@ -142,6 +152,8 @@ export const useActivity = defineStore('activity', () => {
     tab,
     locked,
     busy,
+    dirty,
+    canLeave,
     counts,
     wins,
     volume,

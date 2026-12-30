@@ -67,14 +67,14 @@ export class Timeline {
     const previous = this.last
     const elapsed = previous === null ? 0 : now - previous
     const phase = this.current
-    if (phase === 'end' || (!this.dirty && this.paused)) return
+    if (phase === 'end' || (!this.dirty && this.paused)) return false
     if (
       (phase === 'idle' || phase === 'result') &&
       previous !== null &&
       elapsed < 32 &&
       !this.dirty
     )
-      return
+      return false
     this.dirty = false
     this.last = now
     if (phase === 'spin' && !this.paused) measure(elapsed)
@@ -82,7 +82,7 @@ export class Timeline {
       this.clock += Math.min(0.1, elapsed / 1000) * (this.slow && phase !== 'idle' ? 0.33 : 1)
     if (phase === 'idle') {
       scene.welcome(this.clock)
-      return
+      return true
     }
     if (
       phase === 'reveal' &&
@@ -102,5 +102,6 @@ export class Timeline {
     scene.render(this.clock, this.stop, this.turnAt === null ? null : this.clock - this.turnAt)
     if (phase === 'reveal' && this.stop !== null && this.clock - this.stop >= scene.duration)
       this.enter('result')
+    return true
   }
 }

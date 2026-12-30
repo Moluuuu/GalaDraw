@@ -12,6 +12,9 @@ export const silkGift: SceneDefinition = {
   preview(canvas) {
     canvas.width = 810
     canvas.height = 660
-    return createPreview(canvas, createCanvasRenderer(canvas))
+    return createPreview(canvas, createCanvasRenderer(canvas)).then((preview) => ({
+      ...preview,
+      dragUnit: { x: 2.664, y: 1.7748 },
+    }))
   },
 }

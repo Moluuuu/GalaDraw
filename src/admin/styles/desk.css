@@ -1,0 +1,343 @@
+.night {
+  --ink: #fff6f1;
+  --paper: #211b1d;
+  --line: #55494a;
+  --wine: #ffd18c;
+  --rose: #51131e;
+  --muted: #c6b9b4;
+  --wash: #161115;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--wash);
+  min-height: 100vh;
+}
+.night header {
+  background: none;
+}
+.night nav button.active {
+  box-shadow: inset 4px 0 #b32a3f;
+  color: #fff;
+}
+.night .brand {
+  color: var(--wine);
+}
+.night .switch,
+.night #launch {
+  color: var(--ink);
+}
+.night #launch {
+  background: #892038;
+}
+.night i.online,
+.live-card h2 i {
+  display: inline-block;
+  vertical-align: middle;
+  background: #5fba52;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  margin-right: 0.52em;
+}
+.live-card h2 i:not(.online) {
+  background: #9f9792;
+}
+.night .meta {
+  border-left: 1px solid var(--line);
+  padding-left: 1.4vw;
+}
+.progress {
+  font-size: 1.1em;
+}
+.progress progress {
+  height: 0.78em;
+  width: 14vw;
+  accent-color: var(--wine);
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.progress progress::-webkit-progress-bar {
+  background: #362d2a;
+}
+.progress progress::-webkit-progress-value {
+  background: linear-gradient(#ffdf9b, #d99a4f);
+  border-radius: 20px;
+}
+.booth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 1vw;
+}
+.booth .panel {
+  display: flex;
+  flex-direction: column;
+}
+.booth .tagline {
+  height: clamp(44px, 6vh, 70px);
+  padding: 0 1.3vw;
+  border-bottom: 1px solid var(--line);
+}
+#signal {
+  margin-left: auto;
+  color: var(--muted);
+}
+.live-card.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  border: none;
+}
+.live-card.expanded .feed {
+  aspect-ratio: auto;
+}
+.feed {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16/9;
+  background: #1d0807 var(--stage-backdrop) center/cover;
+  position: relative;
+  color: #ffe6b4;
+}
+.feed strong {
+  font:
+    700 clamp(26px, 3vw, 56px) STSong,
+    SimSun,
+    serif;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.feed img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  background: #0d0404;
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0.45em 1em;
+  color: #e6cec4;
+  font-size: 0.94em;
+}
+#detail {
+  flex-shrink: 0;
+}
+.runbook {
+  background: #140f11;
+}
+.runbook > .tagline {
+  background: var(--paper);
+}
+.steps {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.6vw 0.95vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vw;
+  position: relative;
+}
+.step {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: 1.1vw;
+  background: linear-gradient(145deg, #2c2525, #211b1d);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75vw 1vw 0.75vw 0.6vw;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.step:after,
+.step:before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  background: #140f11;
+  border-radius: 50%;
+  width: 1.5vw;
+  height: 1.5vw;
+  top: calc(50% - 0.75vw);
+  left: -0.9vw;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.step:after {
+  left: auto;
+  right: -0.9vw;
+}
+.step.current {
+  --line: #ffc878;
+  background: linear-gradient(165deg, #731d2a, #300c13);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.step .art {
+  width: 34%;
+  height: 24cqw;
+  background: #ffffff0a;
+  border-radius: 9px;
+}
+.step .art .av.prize {
+  height: 85%;
+  margin-bottom: 5%;
+  color: #ffcb95;
+  font-size: 8cqw;
+}
+.step .art.collection .av.prize:nth-child(2) {
+  height: 62%;
+}
+.step .art.collection .av.prize:nth-child(3) {
+  height: 44%;
+}
+.step .art:before {
+  display: none;
+}
+.step strong {
+  font-size: 1.18em;
+  display: block;
+  margin-bottom: 0.6em;
+}
+.step > span {
+  font-size: 1em;
+  border-left: 1px solid #ffffff42;
+  padding: 1em 0 1em 1vw;
+  color: #d2c5c1;
+}
+.step.current > span {
+  color: var(--wine);
+}
+.transport {
+  padding: 1vw;
+  gap: 1.3vw;
+}
+.night select {
+  color: var(--ink);
+  background: #2c2525;
+  border-color: #786665;
+}
+.transport .mix {
+  padding-right: 1.4vw;
+  border-right: 1px solid var(--line);
+}
+.transport .mix button {
+  color: var(--ink);
+  font-size: 1.3em;
+}
+.transport button.gold:hover:not(:disabled) {
+  background: #ffe5af;
+}
+.transport button.ghost:hover:not(:disabled) {
+  background: #4b383c;
+}
+.transport .mix input {
+  width: 12vw;
+}
+.transport #level {
+  font-size: 1em;
+  color: var(--ink);
+}
+.transport button.gold {
+  margin-left: auto;
+  min-width: 22vw;
+  color: #210e08;
+  background: linear-gradient(#ffdf9e, #e3a556);
+}
+.transport button.ghost {
+  min-width: 12vw;
+  background: #352c2e;
+  color: white;
+  border-color: var(--line);
+}
+.transport button:not(.link) {
+  height: clamp(48px, 7.2vh, 80px);
+  font-size: clamp(18px, 1.6vw, 30px);
+}
+.transport button:not(.link):after {
+  border: 1px solid;
+  border-radius: 5px;
+  font-size: 0.68em;
+  padding: 0 0.3em;
+  content: '空格';
+}
+.transport button.ghost:after {
+  content: 'R';
+}
+.night th {
+  background: #2c2425;
+  color: #ecd5bd;
+}
+.night .link:hover {
+  background: #ffffff10;
+}
+@media (max-width: 1060px) {
+  .booth {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .step > span {
+    font-size: 0.9em;
+  }
+  .step strong {
+    font-size: 1em;
+  }
+}
+@media (max-width: 820px) {
+  aside.night {
+    min-height: 0;
+  }
+  .booth {
+    display: flex;
+    flex-direction: column;
+  }
+  .steps {
+    flex: auto;
+    display: flex;
+    max-height: 245px;
+    padding: 12px;
+  }
+  .step {
+    gap: 10px;
+    padding: 8px 16px;
+  }
+  .step .art {
+    width: 90px;
+    height: 58px;
+  }
+  .step .art .av.prize {
+    font-size: 24px;
+  }
+  .transport {
+    padding: 12px;
+    gap: 10px;
+  }
+  .transport button.gold {
+    min-width: 0;
+    margin-left: 0;
+    flex: 1;
+  }
+  .transport .mix input {
+    width: 22vw;
+  }
+  .transport .mix {
+    padding: 0;
+    border: none;
+  }
+  .booth .tagline {
+    padding: 0 12px;
+  }
+  .caption {
+    flex-wrap: wrap;
+  }
+  #detail {
+    flex-shrink: 1;
+  }
+}

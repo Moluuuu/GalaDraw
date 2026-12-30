@@ -24,6 +24,11 @@ const views = {
 const admin = useActivity()
 const creating = ref(false)
 const history = shallowRef<DrawEvent[]>()
+function unload(e: BeforeUnloadEvent) {
+  if (admin.dirty) e.preventDefault()
+}
+onMounted(() => window.addEventListener('beforeunload', unload))
+onUnmounted(() => window.removeEventListener('beforeunload', unload))
 function list() {
   admin.run(async () => {
     history.value = (await admin.repository().list()).sort(
@@ -32,6 +37,7 @@ function list() {
   })
 }
 function choose(e: DrawEvent) {
+  if (!admin.canLeave()) return
   admin.select(e)
   history.value = undefined
 }
@@ -44,18 +50,12 @@ onMounted(() => window.addEventListener('focus', admin.refresh))
 onUnmounted(() => window.removeEventListener('focus', admin.refresh))
 </script>
 <template>
-  <aside>
+  <aside :class="{ night: admin.tab === 'desk' }">
     <div class="brand">
-      <svg
-        viewBox="0 0 40 40"
-        width="34"
-        height="34"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-      >
+      <svg viewBox="0 0 44 40" width="40" height="38" aria-hidden="true">
         <path
-          d="M4 16h32v6H4zM7 22v13h26V22M20 16v19M20 16C3 17 5 2 13 6q4 2 7 10Zm0 0C37 17 35 2 27 6q-4 2-7 10Z"
+          fill="currentColor"
+          d="M22 16C5-7-3 7 1 17c3 7 12 4 18 2C17 24 9 31 4 32l6 5c5-4 10-12 12-18 3 8 7 13 13 18l5-5c-7-3-12-8-15-13C46 29 49 4 38 3c-5 0-12 7-16 13M18 16C1 21 2 7 7 8c4 0 9 6 11 8M26 16c16-17 20 6 0 0"
         />
       </svg>
       GalaDraw
@@ -67,18 +67,19 @@ onUnmounted(() => window.removeEventListener('focus', admin.refresh))
         :data-do="key"
         :class="{ active: key === admin.tab }"
         :disabled="admin.busy"
-        @click="admin.tab = key"
+        :aria-current="key === admin.tab ? 'page' : undefined"
+        @click="admin.tab === key || (admin.canLeave() && (admin.tab = key))"
       >
         <AppIcon :name="key" />
         {{ label }}
       </button>
     </nav>
     <div class="aside-foot">
-      <i></i>
-      本机存储
+      <i :class="{ pending: admin.dirty }"></i>
+      {{ admin.dirty ? '有未保存修改' : '已保存到本机' }}
     </div>
   </aside>
-  <div class="shell">
+  <div class="shell" :class="{ night: admin.tab === 'desk' }">
     <header>
       <button id="switch" class="switch" data-do="history" @click="list">
         <AppIcon name="folder" />
@@ -86,18 +87,32 @@ onUnmounted(() => window.removeEventListener('focus', admin.refresh))
         <AppIcon name="down" />
       </button>
       <div class="tools">
-        <button data-do="new" :disabled="admin.busy" @click="creating = true">＋ 新建活动</button>
+        <button v-if="admin.tab !== 'desk'" class="history-btn" @click="list">历史活动</button>
         <button
+          data-do="new"
+          v-if="admin.tab === 'home'"
+          :disabled="admin.busy"
+          @click="admin.canLeave() && (creating = true)"
+        >
+          ＋ 新建活动
+        </button>
+        <button
+          v-if="admin.tab !== 'desk' || !admin.live"
           id="launch"
           class="primary"
           data-do="launch"
           :disabled="!!admin.live || admin.busy"
-          @click="admin.run(admin.launch)"
+          @click="admin.canLeave() && admin.run(admin.launch)"
         >
           {{
             admin.live && admin.live.revision >= admin.event.revision ? '大屏已连接' : '进入大屏 ↗'
           }}
         </button>
+        <span v-else class="row connected">
+          <i class="online" />
+          大屏已连接
+          <AppIcon name="desk" />
+        </span>
       </div>
     </header>
     <main id="content" aria-live="polite" :aria-busy="admin.busy">

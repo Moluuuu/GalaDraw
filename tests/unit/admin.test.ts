@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { matchAvatars } from '../../src/admin/avatars'
-import { mergePrizes, removePrize } from '../../src/admin/prizePlan'
+import { detach, mergePrizes, removePrize } from '../../src/admin/prizePlan'
 import { groups } from '../../src/core'
 
 it('重新合并时保留已有组合内部顺序和未选奖品的相对位置', () => {
@@ -42,4 +42,17 @@ it('头像文件名优先于编号，同名人员仍按各自文件匹配', () =
     '合照.png',
     '002.png',
   ])
+})
+it('从组合中移出奖品后保留其分批设置，最后两件各自独立', () => {
+  const prizes = ['a', 'b', 'c', 'd'].map((id, i) => ({
+    id,
+    name: id,
+    quantity: 5,
+    batchSize: 2,
+    ...(i < 3 ? { group: 'first', groupName: '组合' } : {}),
+  }))
+  const next = detach(prizes, prizes[1])
+  expect(
+    groups(detach(next, next[0])).map((b) => [b.items[0].id, b.items[0].groupName, b.times]),
+  ).toEqual(['c', 'a', 'b', 'd'].map((id) => [id, undefined, 3]))
 })

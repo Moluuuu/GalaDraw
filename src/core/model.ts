@@ -16,6 +16,7 @@ export interface Prize {
   quantity: number
   batchSize: number
   group?: string | null
+  groupName?: string
   image?: string | null
   scale?: number
   x?: number

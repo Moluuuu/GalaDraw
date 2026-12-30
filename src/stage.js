@@ -256,7 +256,7 @@ export async function mountStage({
       if (surface.lost) recover()
       else {
         try {
-          timeline.tick(now, scene, surface.sample)
+          if (timeline.tick(now, scene, surface.sample)) publish.preview?.(surface.canvas, now)
         } catch (error) {
           abort(error)
           return

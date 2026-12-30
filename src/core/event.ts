@@ -49,6 +49,8 @@ export function createDraft(config: EventConfig): DrawEvent {
       Math.abs(y) > 100
     )
       throw Error('奖品图片位置无效')
+    if (prize.groupName !== undefined && typeof prize.groupName !== 'string')
+      throw Error('组合名称无效')
     return { ...prize, batchSize }
   })
   const merged = new Set()

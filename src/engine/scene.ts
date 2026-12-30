@@ -26,6 +26,7 @@ export interface SceneDefinition {
   webgl2?: CreateScene
   canvas2d: CreateScene
   preview?(canvas: HTMLCanvasElement): Promise<{
+    readonly dragUnit?: { x: number; y: number }
     setImage(image: ImageBitmap | null): void
     paint(placement: Pick<Prize, 'scale' | 'x' | 'y'>): void
   }>

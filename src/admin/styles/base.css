@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
   --ink: #302528;
-  --muted: #877c77;
-  --wine: #922a32;
-  --line: #eae3dc;
-  --paper: #fffefa;
-  --wash: #f8f5f0;
+  --muted: #726861;
+  --wine: #870e23;
+  --line: #e2d9d1;
+  --paper: #fff;
+  --wash: #faf7f3;
 }
 * {
   box-sizing: border-box;
@@ -15,7 +15,7 @@ body {
   color: var(--ink);
   background: var(--wash);
   font:
-    14px/1.6 'Microsoft YaHei',
+    clamp(14px, 1.08vw, 19px)/1.5 'Microsoft YaHei',
     system-ui,
     sans-serif;
 }
@@ -110,12 +110,15 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: 26px;
+  font:
+    bold clamp(30px, 2.5vw, 46px)/1.28 STSong,
+    SimSun,
+    serif;
   letter-spacing: 0.8px;
-  font-weight: 650;
+  font-weight: 700;
 }
 h2 {
-  font-size: 17px;
+  font-size: clamp(18px, 1.5vw, 26px);
   font-weight: 650;
 }
 h3 {
@@ -284,8 +287,8 @@ input[type='file']::file-selector-button {
 }
 .field > span {
   color: #5a4b46;
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 1em;
+  font-weight: 500;
 }
 .two {
   display: grid;
