@@ -34,7 +34,7 @@ export function demoPage(noticePath: string): Plugin {
           throw Error('舞台插槽或入口缺失')
         const head = before.replace(
           '</head>',
-          '<link rel="stylesheet" href="./src/demo/demo.css"></head>',
+          '<link rel="icon" type="image/svg+xml" href="./src/demo/icon.svg?inline"><link rel="stylesheet" href="./src/demo/demo.css"></head>',
         )
         return (
           head +
